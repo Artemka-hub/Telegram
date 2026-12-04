@@ -33,7 +33,7 @@ a{color:var(--accent);text-decoration:none;}
 #login{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;
   background:linear-gradient(135deg,#17212B 0%,#0E1621 60%,#131E29 100%);}
 #login .logo{width:120px;height:120px;border-radius:50%;background:var(--accent);
-  display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:28px;
   box-shadow:0 8px 40px rgba(82,136,193,.45);}
 #login h1{font-size:32px;font-weight:500;margin-bottom:14px;}
 #login .sub{color:var(--text-2);font-size:15px;max-width:380px;text-align:center;line-height:1.5;margin-bottom:40px;}
@@ -77,8 +77,7 @@ body.light .icon-btn:hover{background:rgba(0,0,0,.05);}
 body.light .search-wrap input{background:#F1F1F1;}
 .search-wrap input:focus{border-color:var(--accent);background:var(--bg-panel);}
 body.light .search-wrap input:focus{background:#fff;}
-.search-wrap::before{content:'🔍';position:absolute;left:13px;top:50%;transform:translateY(-50%);
-  font-size:14px;opacity:.6;filter:grayscale(1);}
+
 .search-empty{display:none;position:absolute;top:56px;left:0;right:0;bottom:0;background:var(--bg-panel);
   z-index:30;padding-top:80px;text-align:center;color:var(--text-2);}
 
@@ -123,6 +122,30 @@ body.light .menu-item:hover{background:rgba(0,0,0,.05);}
 .menu-item .mi-ico{width:22px;text-align:center;color:var(--text-2);}
 .menu-sep{height:1px;background:rgba(255,255,255,.08);margin:6px 0;}
 body.light .menu-sep{background:rgba(0,0,0,.08);}
+
+/* ---------- SVG ICONS ---------- */
+.icon-btn svg{width:22px;height:22px;display:block;margin:auto;}
+.mi-ico svg{width:20px;height:20px;display:block;}
+.emo svg,.pin svg{width:21px;height:21px;display:block;}
+.attach svg,.mic-btn svg,.send-btn svg{width:21px;height:21px;display:block;margin:auto;}
+.ticks svg{width:16px;height:14px;display:inline-block;vertical-align:-1.5px;}
+.play svg{width:15px;height:15px;display:block;margin:auto;}
+.ci-check svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px;}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;
+  color:var(--text-2);opacity:.7;pointer-events:none;}
+.photo-ph{width:320px;height:210px;border-radius:10px;margin:-3px -6px 4px;overflow:hidden;
+  background:linear-gradient(135deg,#3A6C9F,#5288C1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ph-win{width:80%;height:76%;background:#17212B;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.35);overflow:hidden;}
+.ph-bar{height:18px;background:#0E1621;display:flex;align-items:center;gap:4px;padding:0 8px;}
+.ph-bar i{width:5px;height:5px;border-radius:50%;background:#E17076;display:block;}
+.ph-bar i:nth-child(2){background:#E5CA77;}
+.ph-bar i:nth-child(3){background:#7BC862;}
+.ph-hero{margin:12px 14px 8px;height:16px;border-radius:6px;background:#5288C1;width:55%;}
+.ph-sub{margin:0 14px;height:7px;border-radius:3px;background:#3D4A5C;width:70%;}
+.ph-sub2{margin:5px 14px;height:7px;border-radius:3px;background:#3D4A5C;width:52%;}
+.ph-btn{margin:9px 14px;width:64px;height:16px;border-radius:9px;background:#5288C1;}
+.ph-cards{display:flex;gap:8px;margin:6px 14px;}
+.ph-cards i{flex:1;height:34px;border-radius:6px;background:#232E3C;display:block;}
 
 /* ---------- CHAT ---------- */
 .chat-header{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;
@@ -203,7 +226,7 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
 
 <!-- ЭКРАН ВХОДА -->
 <div id="login">
-  <div class="logo">✈️</div>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 3.4 2.9 10.8c-1 .4-.9 1.7.1 2l4.6 1.5 1.7 5.6c.3.8 1.2 1 1.7.4l2.5-2.4 4.7 3.5c.7.5 1.7.1 1.8-.8l2.6-15.2c.2-1-.7-1.7-1.6-1.3zM8.9 13.9l8.9-5.6-6.9 6.4-.2 2.9-1.8-3.7z"/></svg></div>
   <h1>Telegram</h1>
   <div class="sub">Telegram — быстрый и безопасный мессенджер с акцентом на скорость и приватность.</div>
   <div class="box">
@@ -224,7 +247,7 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
       <span class="resend">Отправить код заново</span>
     </div>
     <div class="step" id="step-profile">
-      <div class="avatar-ghost">📷</div>
+      <div class="avatar-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
       <label style="display:block;font-size:13px;color:var(--text-2);margin-bottom:6px;">Ваше имя</label>
       <input placeholder="Имя" value="Александр" style="width:100%;background:transparent;border:none;border-bottom:2px solid var(--accent);color:var(--text);font-size:18px;padding:6px 2px;outline:none;margin-bottom:16px;">
       <input placeholder="Фамилия" style="width:100%;background:transparent;border:none;border-bottom:2px solid rgba(255,255,255,.2);color:var(--text);font-size:18px;padding:6px 2px;outline:none;margin-bottom:22px;">
@@ -243,9 +266,9 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
 <div id="app">
   <div class="sidebar" id="sidebar">
     <div class="side-header">
-      <button class="icon-btn" onclick="toggleMenu()">☰</button>
-      <div class="search-wrap"><input id="searchInput" placeholder="Поиск" oninput="doSearch(this.value)"></div>
-      <button class="icon-btn" title="Новый чат">✏️</button>
+      <button class="icon-btn" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" placeholder="Поиск" oninput="doSearch(this.value)"></div>
+      <button class="icon-btn" title="Новый чат"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
     </div>
     <div class="search-empty" id="searchEmpty">Ничего не найдено</div>
 
@@ -255,14 +278,14 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
         <div><b>Александр Петров</b><span>@alex_petrov</span></div>
       </div>
       <div class="menu-sep"></div>
-      <div class="menu-item"><span class="mi-ico">👥</span>Новая группа</div>
-      <div class="menu-item"><span class="mi-ico">👤</span>Контакты</div>
-      <div class="menu-item"><span class="mi-ico">📞</span>Звонки</div>
-      <div class="menu-item"><span class="mi-ico">🔖</span>Сохранённые</div>
-      <div class="menu-item"><span class="mi-ico">⚙️</span>Настройки</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg></span>Новая группа</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Контакты</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" stroke="none" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.05-.24 11.4 11.4 0 0 0 3.54.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.45.56 3.54a1 1 0 0 1-.25 1.05z"/></svg></span>Звонки</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>Сохранённые</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Настройки</div>
       <div class="menu-sep"></div>
-      <div class="menu-item" onclick="toggleTheme()"><span class="mi-ico">🌙</span>Ночной режим</div>
-      <div class="menu-item"><span class="mi-ico">📱</span>Telegram для Android</div>
+      <div class="menu-item" onclick="toggleTheme()"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>Ночной режим</div>
+      <div class="menu-item"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Telegram для Android</div>
     </div>
 
     <div class="tabs" id="tabs">
@@ -311,8 +334,8 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
       <div class="chat-item" data-type="groups" onclick="openChat(this,'Семья ❤️','5 участников','group')">
         <div class="avatar" style="background:#E5CA77;">С</div>
         <div class="ci-main">
-          <div class="ci-top"><span class="ci-name">Семья ❤️ 📌</span><span class="ci-time">Вчера</span></div>
-          <div class="ci-bottom"><span class="ci-preview"><span class="author">Мама:</span> Ждём всех в субботу!</span><span class="pin">📌</span></div>
+          <div class="ci-top"><span class="ci-name">Семья ❤️</span><span class="ci-time">Вчера</span></div>
+          <div class="ci-bottom"><span class="ci-preview"><span class="author">Мама:</span> Ждём всех в субботу!</span><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 16.5V21"/><path d="M8.7 3h6.6l-.9 7 2.6 3.5H7l2.6-3.5-.9-7z"/></svg></span></div>
         </div>
       </div>
       <div class="chat-item" data-type="channels" onclick="openChat(this,'Клуб путешествий','3 412 подписчиков','channel')">
@@ -326,7 +349,7 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
         <div class="avatar" style="background:#EE7AAE;">С</div>
         <div class="ci-main">
           <div class="ci-top"><span class="ci-name">Сергей Морозов</span><span class="ci-time">Ср</span></div>
-          <div class="ci-bottom"><span class="ci-preview">✓ Файл: отчёт_Q4.pdf</span></div>
+          <div class="ci-bottom"><span class="ci-preview"><span class="ci-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l4.4 4.5L20 6.5" stroke-width="3"/></svg></span>Файл: отчёт_Q4.pdf</span></div>
         </div>
       </div>
       <div class="chat-item" data-type="groups" onclick="openChat(this,'Разработка сайта','8 участников','group')">
@@ -341,27 +364,27 @@ body.light .input-bar{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);}
 
   <div class="chat-area" id="chatArea">
     <div class="chat-header">
-      <button class="icon-btn" onclick="backToChats()" style="display:none;" id="backBtn">←</button>
+      <button class="icon-btn" onclick="backToChats()" style="display:none;" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
       <div class="avatar" id="chAvatar" style="background:#E17076;width:42px;height:42px;font-size:17px;">М</div>
       <div class="ch-info" id="chInfo">
         <div class="name" id="chName">Мария Соколова</div>
         <div class="status online-txt" id="chStatus">в сети</div>
       </div>
-      <button class="icon-btn">🔍</button>
-      <button class="icon-btn">📞</button>
-      <button class="icon-btn">⋮</button>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" stroke="none" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.05-.24 11.4 11.4 0 0 0 3.54.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.45.56 3.54a1 1 0 0 1-.25 1.05z"/></svg></button>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="typing" id="typingDemo">печатает <i></i><i></i><i></i></div>
-    <button class="scroll-down">⌄</button>
+    <button class="scroll-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="chat-footer">
-      <button class="attach">📎</button>
+      <button class="attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <div class="input-bar">
-        <span class="emo">😊</span>
+        <span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="9.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r=".9" fill="currentColor" stroke="none"/></svg></span>
         <input id="msgInput" placeholder="Написать сообщение…" oninput="onInput()">
       </div>
-      <button class="mic-btn" id="micBtn" onclick="sendDemo()">🎤</button>
-      <button class="send-btn" id="sendBtn" onclick="sendDemo()">✈️</button>
+      <button class="mic-btn" id="micBtn" onclick="sendDemo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+      <button class="send-btn" id="sendBtn" onclick="sendDemo()"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 3.4 2.9 10.8c-1 .4-.9 1.7.1 2l4.6 1.5 1.7 5.6c.3.8 1.2 1 1.7.4l2.5-2.4 4.7 3.5c.7.5 1.7.1 1.8-.8l2.6-15.2c.2-1-.7-1.7-1.6-1.3zM8.9 13.9l8.9-5.6-6.9 6.4-.2 2.9-1.8-3.7z"/></svg></button>
     </div>
   </div>
 </div>
@@ -373,9 +396,9 @@ const msgsMaria = [
   {t:'Да, только что открыла 😊',out:1},
   {t:'Что скажешь?',out:0},
   {t:'Мне очень нравится главная страница! Но в блоке тарифов шрифт слишком мелкий, на телефоне будет тяжело читать',out:1},
-  {r:'Ольга','Закинула новые макеты в облако',t:'Согласна. Давай поднимем до 16px и добавим отступы между карточками',out:1},
+  {r:'Ольга',rt:'Закинула новые макеты в облако',t:'Согласна. Давай поднимем до 16px и добавим отступы между карточками',out:1},
   {t:'Отлично, вечером поправлю и скину финальную версию',out:0},
-  {p:'https://picsum.photos/seed/tg1/480/300',cap:'Вот так это будет выглядеть',out:0},
+  {ph:1,cap:'Вот так это будет выглядеть',out:0},
   {t:'🔥 Ого, совсем другое дело!',out:1},
   {v:34,out:0},
   {d:'Сегодня'},
@@ -394,14 +417,14 @@ function render(list){
     if(m.d)return '<div class="date-sep">'+m.d+'</div>';
     let inner='',meta='';
     if(m.r)inner+='<div class="reply-quote"><span class="who">'+esc(m.r)+'</span><span class="txt">'+esc(m.rt)+'</span></div>';
-    if(m.p)inner+='<img class="photo" src="'+m.p+'" alt="">'+(m.cap?'<div>'+esc(m.cap)+'</div>':'');
+    if(m.ph)inner+='<div class="photo-ph"><div class="ph-win"><div class="ph-bar"><i></i><i></i><i></i></div><div class="ph-hero"></div><div class="ph-sub"></div><div class="ph-sub2"></div><div class="ph-btn"></div><div class="ph-cards"><i></i><i></i><i></i></div></div></div>'+(m.cap?'<div>'+esc(m.cap)+'</div>':'');
     if(m.v!=null){
       let w='';for(let i=0;i<28;i++){const h=4+Math.abs(Math.sin(i*1.3))*18;w+='<i style="height:'+h.toFixed(0)+'px"></i>';}
-      inner+='<div class="voice"><div class="play">▶</div><div class="wave">'+w+'</div><span style="font-size:12px;color:var(--text-2);">'+(m.v<10?'0:0':'0:')+m.v+'</span></div>';
+      inner+='<div class="voice"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="wave">'+w+'</div><span style="font-size:12px;color:var(--text-2);">'+(m.v<10?'0:0':'0:')+m.v+'</span></div>';
     }
-    if(m.f)inner+='<div class="file-msg"><div class="f-ico">📄</div><div><div class="f-name">'+m.f+'</div><div class="f-size">'+m[1]+'</div></div></div>';
+    if(m.f)inner+='<div class="file-msg"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><div><div class="f-name">'+m.f+'</div><div class="f-size">'+m[1]+'</div></div></div>';
     if(m.t)inner+=esc(m.t);
-    meta='<span class="meta">'+(m.tm||'14:32')+(m.out?' <span class="ticks">'+(m.read?'✓✓':'✓')+'</span>':'')+'</span>';
+    meta='<span class="meta">'+(m.tm||'14:32')+(m.out?' <span class="ticks">'+(m.read?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 12.5l4.4 4.5 9-10.5" stroke-width="2.6"/><path d="M8.6 13.4l3.3 3.6L20.5 6.5" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l4.4 4.5L20 6.5" stroke-width="3"/></svg>')+'</span>':'')+'</span>';
     let html=inner+meta;
     if(m.react)html+='<span class="reaction">'+m.react[0]+' '+m.react[1]+'</span>';
     if(m.out)return '<div class="msg out">'+html+'</div>';
@@ -465,7 +488,7 @@ function doSearch(q){
   let found=false;
   document.querySelectorAll('.chat-item').forEach(c=>{
     const n=c.querySelector('.ci-name').textContent.toLowerCase();
-    const show=q&&n.includes(q);
+    const show=!q||n.includes(q);
     c.style.display=show?'flex':'none';
     if(show)found=true;
   });
@@ -496,7 +519,7 @@ function sendDemo(){
   const inp=document.getElementById('msgInput');
   if(!inp.value.trim())return;
   const d=new Date();
-  cur.push({t:esc(inp.value),out:1,tm:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),read:false});
+  cur.push({t:inp.value,out:1,tm:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),read:false});
   inp.value='';onInput();render(cur);
   setTimeout(()=>{
     cur[cur.length-1].read=true;render(cur);
