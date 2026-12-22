@@ -735,18 +735,19 @@ function openOffer(){
  const parts=view.k.split('|');
  const other=parts[0]===me.nick?parts[1]:parts[0];
  const su=state.users[other]||{gifts:[]};
- const ownedG=gid=>(su.gifts||[]).some(r=>r.gift===gid&&!r.exch&&!r.listed);
- const tiles=GIFT_ORDER.map(gid=>{
-  const g=GIFTS[gid];
-  const ok=ownedG(gid);
-  return '<div class="ctile'+(ok?'':' dimm')+'" '+(ok?'onclick="selOfferGift(\''+gid+'\')"':'')+'>'+animGift(gid,52)+
-   '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div>'+
-   '<div class="ctp">'+g.price+' ⭐</div>'+(ok?'':'<div class="ctno">нет в наличии</div>')+'</div>';
+ const seen={},list=[];
+ (su.gifts||[]).forEach(r=>{if(!r.gift||r.exch||r.listed)return;if(seen[r.gift])return;seen[r.gift]=r;list.push(r);});
+ const tiles=list.map(r=>{
+  const g=GIFTS[r.gift];
+  return '<div class="ctile" onclick="selOfferGift(\''+r.gift+'\')">'+animGift(r.gift,52,r)+
+   '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+
+   (r.lnum?' <span class="gc-num">'+esc(r.lnum)+'</span>':(r.num?' <span class="gc-num">'+esc(r.num)+'</span>':''))+'</div>'+
+   '<div class="ctp">'+g.price+' ⭐</div></div>';
  }).join('');
  openModal('<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="mtitle">🤝 Предложение сделки</div>'+
-  '<div style="text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px">Выберите подарок, который хотите купить у собеседника</div>'+
-  '<div class="cgrid">'+tiles+'</div>');
+  '<div style="text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px">Подарки, которые есть у @'+esc(other)+'</div>'+
+  '<div class="cgrid">'+(tiles||'<div style="text-align:center;color:var(--mut);padding:20px">У собеседника пока нет подарков для обмена</div>')+'</div>');
 }
 function selOfferGift(gid){
  offerSel=gid;
@@ -968,6 +969,8 @@ function doSendGift(gid){
  const toNick=document.getElementById('mgTo').value;
  if(toNick!=='__me__'&&isBlocked(me.nick,toNick)){toast('Пользователь заблокирован');return}
  if(toNick!=='__me__'&&isBlocked(toNick,me.nick)){toast('Вы заблокированы этим пользователем');return}
+ const dest=toNick==='__me__'?me.nick:toNick;
+ if(!state.users[dest]){toast('Получатель не найден');return}
  const cap=document.getElementById('mgCap').value.trim();
  me.stars-=g.price;
  let num=null;
@@ -1008,12 +1011,14 @@ function openExchange(id){
 function doExchange(id){
  const rec=findGiftRec(id);
  if(!rec||rec.exch)return;
- if(rec.to!==me.nick){toast('Это не ваш подарок');return};
+ if(rec.to!==me.nick){toast('Это не ваш подарок');return}
  const g=GIFTS[rec.gift];
  const back=Math.floor(g.price*(1-COMMISSION));
  me.stars+=back;
  rec.exch=true;
- for(const nick in state.users){(state.users[nick].gifts||[]).forEach(x=>{if(x.id===id)x.exch=true;});}
+ for(const nick in state.users){(state.users[nick].gifts||[]).forEach(x=>{if(x.id===id){x.exch=true;x.listed=false;}});}
+ delete state.market[id];
+ syncGiftMsg(id,{listed:false});
  for(const k in state.chats){(state.chats[k]||[]).forEach(m=>{if(m.type==='gift'&&m.id===id){m.exch=true;m.exNote=back;}});}
  save();closeModal();refreshAll();
  toast('Обменяно: +'+back+' ⭐');
