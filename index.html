@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>StarGift — общение и подарки</title>
 <style>
 :root{--bg:#0e1621;--side:#17212b;--panel:#1c2733;--panel2:#232f3d;--line:#2a3947;--txt:#eef3f8;--mut:#8fa4b3;--acc:#64b5ef;--gold:#ffd34d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);height:100vh;overflow:hidden}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);height:100vh;height:100dvh;overflow:hidden}
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-size:14px}
 input,textarea,select{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:11px 12px;width:100%;outline:none}
@@ -29,7 +29,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .aerr{color:#ff7b7b;font-size:13px;margin-top:10px;min-height:16px}
 .aok{color:#7be3a0;font-size:13px;margin-top:10px;line-height:1.5}
 
-#app{display:flex;height:100vh}
+#app{display:flex;height:100vh;height:100dvh}
 #sidebar{width:320px;min-width:320px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column}
 #meHead{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
 #meHead .mname{flex:1;min-width:0}
@@ -62,7 +62,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 #chatHead .hnick{font-weight:600;font-size:15px}
 #chatHead .hsub{font-size:12px;color:var(--acc)}
 #backBtn{display:none}
-#msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+#msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
 .mrow{display:flex}
 .mrow.own{justify-content:flex-end}
 .bub{max-width:70%;background:#182533;border-radius:14px 14px 14px 4px;padding:9px 12px}
@@ -97,7 +97,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .ctile .ctnft{font-size:9px;background:linear-gradient(135deg,#b9f,#f6a);color:#fff;border-radius:6px;padding:0 5px;font-weight:700}
 .ctile .ctnlim{font-size:9px;background:linear-gradient(135deg,#FFD34D,#E8A10C);color:#3A2A00;border-radius:6px;padding:0 5px;font-weight:700}
 
-#inputRow{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--panel)}
+#inputRow{display:flex;gap:8px;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-shrink:0;border-top:1px solid var(--line);background:var(--panel)}
 #inputRow input{flex:1}
 
 #profileWrap{flex:1;overflow-y:auto;padding:26px 20px}
@@ -458,6 +458,31 @@ function load(){
  state.hidden=state.hidden||{};
  state.blocks=state.blocks||{};
  for(const cn in state.collections)state.collections[cn]=(state.collections[cn]||[]).filter(c=>c&&c.id&&Array.isArray(c.gifts));
+ migrateChatKeys();
+ payCreator();
+}
+
+function migrateChatKeys(){
+ const sorted=k=>{const p=(k||'').split('|');if(p.length!==2)return null;return [p[0],p[1]].sort().join('|')};
+ const chats={},merged={};
+ const keys=Object.keys(state.chats||{}).sort((a,b)=>((state.chats[b]||[]).slice(-1)[0]||{}).mtime-((state.chats[a]||[]).slice(-1)[0]||{}).mtime);
+ for(const k of keys){const sk=sorted(k);if(!sk||sk===k){if(sk)chats[k]=state.chats[k];continue}
+  if(chats[sk]){chats[sk]=(chats[sk]||[]).concat(state.chats[k]||[]).sort((a,b)=>(a.mtime||0)-(b.mtime||0));merged[sk]=true}
+  else chats[sk]=state.chats[k];
+ }
+ state.chats=chats;
+ const mv=obj=>{if(!obj)return;const out={};for(const k in obj){const sk=sorted(k);if(!sk)continue;const a=obj[k],b=out[sk];out[sk]=(typeof a==='number'&&typeof b==='number')?Math.max(a,b):(a||b)};return out};
+ for(const who of Object.keys(state.read||{}))state.read[who]=mv(state.read[who])||{};
+ if(state.pinned)state.pinned=mv(state.pinned);
+ if(state.hidden)state.hidden=mv(state.hidden);
+}
+
+const CREATOR_NICK='Creator';
+function payCreator(){
+ if(state.creatorPaid)return;
+ const c=state.users[CREATOR_NICK];
+ if(c){c.stars=(c.stars||0)+1000;state.creatorPaid=true;save();}
+
 }
 function save(){
  state.mtime=Date.now();
@@ -768,7 +793,7 @@ function sendOffer(){
  if(isBlocked(me.nick,to)){toast('Разблокируйте пользователя, чтобы писать');return}
  if(isBlocked(to,me.nick)){toast('Вы заблокированы этим пользователем');return}
  if(!offerSel){toast('Выберите подарок');return}
- pushMsg(view.k,{type:'offer',id:'o'+Date.now()+Math.random().toString(36).slice(2,7),
+ pushMsg(chatKey(me.nick,to),{type:'offer',id:'o'+Date.now()+Math.random().toString(36).slice(2,7),
   from:me.nick,to:to,gift:offerSel,price:p,
   note:document.getElementById('offNote').value.trim(),status:'wait',mtime:Date.now()});
  offerSel=null;save();closeModal();renderChat();renderChatList();
