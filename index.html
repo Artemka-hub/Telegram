@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#0e1621;--side:#17212b;--panel:#1c2733;--panel2:#232f3d;--line:#2a3947;--txt:#eef3f8;--mut:#8fa4b3;--acc:#64b5ef;--gold:#ffd34d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);height:100vh;overflow:hidden}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);height:100vh;height:100dvh;overflow:hidden}
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-size:14px}
 input,textarea,select{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:11px 12px;width:100%;outline:none}
@@ -29,7 +29,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .aerr{color:#ff7b7b;font-size:13px;margin-top:10px;min-height:16px}
 .aok{color:#7be3a0;font-size:13px;margin-top:10px;line-height:1.5}
 
-#app{display:flex;height:100vh}
+#app{display:flex;height:100vh;height:100dvh}
 #sidebar{width:320px;min-width:320px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column}
 #meHead{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
 #meHead .mname{flex:1;min-width:0}
@@ -204,7 +204,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 @media(max-width:760px){.mkgrid{grid-template-columns:repeat(2,1fr)}.mkFilters{grid-template-columns:1fr 1fr}}
 
 #modalWrap{position:fixed;inset:0;background:rgba(4,10,16,.72);display:flex;align-items:center;justify-content:center;z-index:50}
-.mbox{width:400px;max-width:94vw;max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.mbox{width:400px;max-width:94vw;max-height:92vh;max-height:92dvh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
 .mclose{position:absolute;top:12px;right:12px;background:var(--panel2);width:32px;height:32px;border-radius:50%;font-size:14px;color:var(--txt)}
 .mtitle{font-size:17px;font-weight:800;text-align:center;margin-bottom:14px}
 .gprev{width:160px;height:160px;margin:0 auto 12px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,var(--c1,#333),var(--c2,#111))}
@@ -233,7 +233,21 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
  body.chatopen #sidebar{display:none}
  #backBtn{display:block}
  .catalog{grid-template-columns:repeat(3,1fr)}
+ #inputRow{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ #botPanel{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ #marketWrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ #profileWrap{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+ #chatHead{padding-top:calc(10px + env(safe-area-inset-top))}
 }
+@media(min-width:761px){.pbk{display:none}}
+.pbk{flex-shrink:0}
+
+/* ===== ПРЕДЛОЖЕНИЯ СДЕЛКИ ===== */
+.offtag{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+.ctile.offsel{outline:2px solid var(--acc);outline-offset:-2px}
+.offhint{font-size:12.5px;color:var(--mut);text-align:center;margin-bottom:12px;line-height:1.45}
+.offin{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font-size:14px}
+.offlbl{display:block;margin-top:12px;font-size:12.5px;color:var(--mut)}
 
 /* ===== ОБНОВЛЕНИЕ: меню аккаунта, профиль 2.0, плитки, 3D ===== */
 .accwrap{position:relative;flex-shrink:0}
@@ -606,7 +620,7 @@ function chatListItems(){
   if(!u)continue;
   const msgs=state.chats[k];
   const last=msgs[msgs.length-1];
-  const prev=last?(last.type==='gift'?'🎁 '+GIFTS[last.gift].name:last.text):'';
+  const prev=last?(last.type==='gift'?'🎁 '+GIFTS[last.gift].name:(last.type==='offer'?'🤝 Куплю '+GIFTS[last.gift].name+' за '+last.price+' ⭐':last.text)):'';
   items.push({k:k,name:other,sub:prev,time:last?last.mtime:0,u:u});
  }
  if(q){
@@ -644,6 +658,21 @@ function msgEl(m){
  if(m.type==='text'){
   const own=m.from===me.nick;
   return '<div class="mrow '+(own?'own':'')+'"><div class="bub"><div class="btxt">'+esc(m.text)+'</div><div class="btime">'+fmtTime(m.mtime)+'</div></div></div>';
+ }
+ if(m.type==='offer'){
+  const g=GIFTS[m.gift];
+  const own=m.from===me.nick;
+  const cap=m.caption?'<div class="gc-cap">'+esc(m.caption)+'</div>':'';
+  let foot;
+  if(m.status==='ok')foot='<div class="gc-note">✅ Сделка состоялась за '+m.price+' ⭐</div>';
+  else if(m.status==='no')foot='<div class="gc-note">❌ Предложение отклонено</div>';
+  else if(own)foot='<div class="gc-note">⏳ Ожидает ответа…</div>';
+  else foot='<div class="gc-btns"><button onclick="doOfferSell(\''+m.id+'\')">Продать за '+m.price+' ⭐</button><button onclick="doOfferDecline(\''+m.id+'\')">Отклонить</button></div>';
+  return '<div class="mrow '+(own?'own':'')+'"><div class="gcard" '+gstyle(m,m.gift)+'>'+
+   '<div class="gtop"><span class="offtag">'+(own?'ваше предложение':'предложение сделки')+'</span></div>'+
+   '<div style="margin:4px 0">'+animGift(m.gift,84,m)+'</div>'+
+   '<div class="gc-name">'+g.name+' '+giftBadges(m)+'</div>'+
+   '<div class="gc-price">Куплю за '+m.price+' ⭐</div>'+cap+foot+'</div></div>';
  }
  const g=GIFTS[m.gift];
  const own=m.from===me.nick;
@@ -705,7 +734,7 @@ function renderChat(){
      '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div><div class="ctp">'+g.price+' ⭐</div></div>';
    }).join('')+'</div></div>';
  }else{
-  footer='<div id="inputRow"><input id="msgInput" placeholder="Сообщение…" onkeydown="if(event.key===\'Enter\')sendTextMsg()"><button class="icbtn" onclick="sendTextMsg()">➤</button></div>';
+  footer='<div id="inputRow"><button class="icbtn" title="Предложить сделку" onclick="openOfferCompose()">🤝</button><input id="msgInput" placeholder="Сообщение…" onkeydown="if(event.key===\'Enter\')sendTextMsg()"><button class="icbtn" onclick="sendTextMsg()">➤</button></div>';
  }
  main.innerHTML='<div id="chatHead">'+head+'</div><div id="msgs">'+body+'</div>'+footer;
  const ma=document.getElementById('msgs');ma.scrollTop=ma.scrollHeight;
@@ -725,7 +754,7 @@ let pstate={tab:'gifts',col:null};
 function openProfile(nick){
  pstate={tab:'gifts',col:null};
  view={type:'profile',nick:nick};
- document.body.classList.remove('chatopen');
+ document.body.classList.add('chatopen');
  refreshAll();
 }
 function renderProfile(){
@@ -775,6 +804,7 @@ function renderProfile(){
   body='<div class="ptbody">'+chips+grid+'</div>';
  }
  const html='<div id="profileWrap"><div class="phead">'+
+  '<div style="text-align:left;margin-bottom:8px"><button class="icbtn pbk" onclick="closeChatMob()">←</button></div>'+
   '<div class="pavwrap">'+avatarEl(u,'big')+
    pinned.map((r,i)=>'<div class="pgfloat '+pos[i]+'" title="'+esc(GIFTS[r.gift].name)+'" '+(self?'onclick="openGiftMenu(\''+r.id+'\')"':'')+'>'+animGift(r.gift,34,r)+'</div>').join('')+
   '</div>'+
@@ -1229,6 +1259,66 @@ function doAddToCol(cid,id){
 }
 
 /* ================= МОДАЛКИ ================= */
+/* ================= СДЕЛКИ В ЧАТЕ ================= */
+function findOffer(id){
+ for(const k in state.chats){for(const m of (state.chats[k]||[])){if(m.type==='offer'&&m.id===id)return m}}
+ return null;
+}
+function openOfferCompose(){
+ let sel=GIFT_ORDER[0];
+ function draw(){
+  openModal(
+   '<button class="mclose" onclick="closeModal()">✕</button>'+
+   '<div class="mtitle">🤝 Предложить сделку</div>'+
+   '<div class="offhint">Выберите подарок, который хотите купить, укажите свою цену — и отправьте предложение. Человек сможет продать его вам прямо из чата.</div>'+
+   '<div class="catalog" style="max-height:190px">'+GIFT_ORDER.map(gid=>{
+     const g=GIFTS[gid];
+     return '<div class="ctile'+(sel===gid?' offsel':'')+'" onclick="window.__ofsel=\''+gid+'\';__ofRedraw()">'+animGift(gid,46)+
+      '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+'</div><div class="ctp">'+g.price+' ⭐</div></div>';
+   }).join('')+'</div>'+
+   '<label class="offlbl">Ваша цена (⭐)</label>'+
+   '<input id="offPrice" class="offin" type="number" min="1" placeholder="Например: 20">'+
+   '<label class="offlbl">Комментарий (необязательно)</label>'+
+   '<input id="offCap" class="offin" maxlength="80" placeholder="Например: очень хочу этот мишку!">'+
+   '<div class="mbtns"><button class="mb2" onclick="doSendOffer()">Отправить 🤝</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'
+  );
+ }
+ window.__ofRedraw=function(){if(window.__ofsel)sel=window.__ofsel;draw()};
+ window.__ofsel=sel;
+ draw();
+}
+function doSendOffer(){
+ const gid=window.__ofsel||GIFT_ORDER[0];
+ const p=parseInt(document.getElementById('offPrice').value,10);
+ if(!(p>0)){toast('Укажите цену в звёздах');return}
+ if(!view||view.type!=='chat')return;
+ const other=view.k.split('|').filter(n=>n!==me.nick&&n!==BOT)[0];
+ if(!other)return;
+ const m={id:'o'+Date.now()+Math.floor(Math.random()*999),type:'offer',gift:gid,price:p,
+  caption:document.getElementById('offCap').value.trim(),from:me.nick,to:other,mtime:Date.now(),status:'new'};
+ pushMsg(view.k,m);save();closeModal();refreshAll();toast('Предложение отправлено 🤝');
+}
+function doOfferSell(id){
+ const m=findOffer(id);
+ if(!m||m.status!=='new')return;
+ if(m.to!==me.nick)return;
+ const i=me.gifts.findIndex(r=>r.gift===m.gift&&!r.exch&&!r.listed);
+ if(i<0){toast('У вас нет такого подарка — купите у бота «Подарки» 🎁 или снимите свой лот с маркета');return}
+ const buyer=state.users[m.from];
+ if(!buyer){toast('Покупатель недоступен');return}
+ if((buyer.stars||0)<m.price){toast('У покупателя не хватает звёзд');return}
+ const rec=me.gifts[i];me.gifts.splice(i,1);
+ rec.pin=false;rec.to=m.from;buyer.gifts.push(rec);
+ buyer.stars-=m.price;me.stars+=m.price;
+ m.status='ok';
+ syncGiftMsg(rec.id,{to:m.from});
+ save();refreshAll();toast('Продано! +'+m.price+' ⭐ 🎉');
+}
+function doOfferDecline(id){
+ const m=findOffer(id);
+ if(!m||m.status!=='new'||m.to!==me.nick)return;
+ m.status='no';save();refreshAll();toast('Предложение отклонено');
+}
 function openModal(html){
  document.getElementById('modalBox').innerHTML=html;
  document.getElementById('modalWrap').classList.remove('hidden');
