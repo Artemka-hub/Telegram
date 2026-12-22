@@ -345,6 +345,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 <div id="app" class="hidden">
  <aside id="sidebar">
   <div id="meHead"></div>
+  <div id="netState">● Подключение…</div>
   <div id="searchWrap"><input id="search" placeholder="🔍 Поиск людей по нику" oninput="renderChatList()"></div>
   <div id="chatList"></div>
    </aside>
@@ -354,10 +355,13 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 <div id="modalWrap" class="hidden" onclick="if(event.target===this)closeModal()"><div class="mbox" id="modalBox"></div></div>
 <div id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 'use strict';
 
 const BOT='__bot__';
+let CREATOR_NICK='Creator'; // ник креатора; если пуст — 1000 звёзд получит самый первый зарегистрированный аккаунт
 const COMMISSION=0.10;
 const GIFTS={
  bear:{name:'Мишка',price:15,grad:['#FFE7C2','#F2A65A']},
@@ -445,6 +449,129 @@ function giftBadges(m){
 let state=null, me=null, view=null;
 let editAvatar={type:'emoji',emoji:'😊',bg:'#4A7DFF'};
 
+function migrateChatKeys(){
+ const read=state.read||{};
+ const remap={};
+ for(const k in state.chats){
+  const parts=k.split('|');
+  if(parts.length!==2)continue;
+  if(parts[1]===BOT||parts[0]===BOT)continue;
+  const nk=chatKey(parts[0],parts[1]);
+  if(nk===k)continue;
+  remap[k]=nk;
+  if(state.chats[nk])state.chats[nk]=state.chats[nk].concat(state.chats[k]).sort((a,b)=>(a.mtime||0)-(b.mtime||0));
+  else state.chats[nk]=state.chats[k];
+  delete state.chats[k];
+  for(const u in read){if(read[u]&&read[u][k]!==undefined){read[u][nk]=Math.max(read[u][nk]||0,read[u][k]);delete read[u][k];}}
+ }
+ for(const fld of ['pinned','hidden']){
+  const m=state[fld]||{};
+  for(const n in m){const mm=m[n];
+   for(const k in remap){if(mm[remap[k]]===undefined&&mm[k]!==undefined){mm[remap[k]]=mm[k];delete mm[k];}}
+   for(const k of Object.keys(mm)){const p=k.split('|');if(p.length===2&&p[1]!==BOT&&p[0]!==BOT){const nk=chatKey(p[0],p[1]);if(nk!==k){mm[nk]=mm[k];delete mm[k];}}}
+  }
+ }
+}
+
+
+/* ================= FIREBASE SYNC ================= */
+const FIREBASE_CONFIG={
+ apiKey:"ВСТАВЬТЕ_apiKey",
+ authDomain:"ВСТАВЬТЕ.firebaseapp.com",
+ databaseURL:"https://ВСТАВЬТЕ-default-rtdb.firebaseio.com",
+ projectId:"ВСТАВЬТЕ",
+ appId:"ВСТАВЬТЕ"
+};
+let fbDb=null,fbPrev=null,fbApplying=false;
+function fbConfigReady(){return FIREBASE_CONFIG.apiKey.indexOf('ВСТАВЬТЕ')<0}
+function snap(){try{return JSON.parse(JSON.stringify(state))}catch(e){return null}}
+function setNet(t){const e=document.getElementById('netState');if(e)e.textContent=t}
+function fbUserOut(u){const o=Object.assign({},u);if(Array.isArray(o.gifts)){const g={};o.gifts.forEach(r=>{if(r&&r.id)g[r.id]=r});o.gifts=g}return o}
+function fbUserIn(u){const o=Object.assign({},u);if(o.gifts&&!Array.isArray(o.gifts))o.gifts=Object.keys(o.gifts).map(k=>o.gifts[k]).filter(x=>x&&x.id).sort((a,b)=>(a.mtime||0)-(b.mtime||0));o.gifts=o.gifts||[];o.stars=o.stars||0;o.avatar=o.avatar||{type:'emoji',emoji:'😊',bg:'#4A7DFF'};return o}
+function fbChatIn(v){return Object.keys(v||{}).map(k=>v[k]).filter(m=>m&&m.id).sort((a,b)=>(a.mtime||0)-(b.mtime||0))}
+function fbAfterApply(){fbPrev=snap();fbApplying=false;save();refreshAll()}
+function fbSync(){
+ if(!fbDb||fbApplying)return;
+ const cur=snap();if(!cur)return;
+ const prev=fbPrev||{};
+ const up={};
+ for(const n in cur.users){if(JSON.stringify((prev.users||{})[n])!==JSON.stringify(cur.users[n]))up['users/'+n]=fbUserOut(cur.users[n])}
+ for(const n in (prev.users||{})){if(!cur.users[n])up['users/'+n]=null}
+ for(const k in cur.chats){
+  const pl={},cl={};
+  (Array.isArray(prev.chats&&prev.chats[k])?prev.chats[k]:[]).forEach(m=>{if(m&&m.id)pl[m.id]=m});
+  (Array.isArray(cur.chats[k])?cur.chats[k]:[]).forEach(m=>{if(m&&m.id)cl[m.id]=m});
+  for(const id in cl){if(JSON.stringify(pl[id])!==JSON.stringify(cl[id]))up['chats/'+k+'/'+id]=cl[id]}
+  for(const id in pl){if(!cl[id])up['chats/'+k+'/'+id]=null}
+ }
+ for(const k in (prev.chats||{})){if(!cur.chats[k])up['chats/'+k]=null}
+ for(const id in cur.market){if(JSON.stringify((prev.market||{})[id])!==JSON.stringify(cur.market[id]))up['market/'+id]=cur.market[id]}
+ for(const id in (prev.market||{})){if(!cur.market[id])up['market/'+id]=null}
+ for(const cn in cur.collections){if(JSON.stringify((prev.collections||{})[cn])!==JSON.stringify(cur.collections[cn]))up['collections/'+cn]=cur.collections[cn]}
+ for(const cn in (prev.collections||{})){if(!cur.collections[cn])up['collections/'+cn]=null}
+ for(const sec of ['read','pinned','hidden','blocks']){
+  for(const n in cur[sec]){if(JSON.stringify((prev[sec]||{})[n])!==JSON.stringify(cur[sec][n]))up[sec+'/'+n]=cur[sec][n]}
+  for(const n in (prev[sec]||{})){if(!cur[sec][n])up[sec+'/'+n]=null}
+ }
+ if((prev.lim||0)!==(cur.lim||0))up['meta/lim']=cur.lim||0;
+ if((prev.nft||0)!==(cur.nft||0))up['meta/nft']=cur.nft||0;
+ if(prev.creatorPaid!==cur.creatorPaid)up['meta/creatorPaid']=!!cur.creatorPaid;
+ fbPrev=cur;
+ const keys=Object.keys(up);
+ if(keys.length){try{fbDb.ref().update(up).catch(e=>console.warn('fb push',e))}catch(e){console.warn('fb push',e)}}
+}
+function fbInit(){
+ setNet('● Подключение…');
+ if(!fbConfigReady()){setNet('● Оффлайн · вставьте конфиг Firebase');return}
+ if(!window.firebase||!firebase.database){setNet('● Оффлайн · SDK не загрузился');return}
+ try{firebase.initializeApp(FIREBASE_CONFIG);fbDb=firebase.database()}catch(e){console.warn('fb init',e);setNet('● Оффлайн');return}
+ try{fbDb.ref('.info/connected').on('value',s=>setNet(s.val()?'● Онлайн · синхронизация':'● Оффлайн'))}catch(e){}
+ fbDb.ref('users').on('value',s=>{try{
+  fbApplying=true;
+  const v=s.val()||{};
+  for(const n in v){const u=fbUserIn(v[n]);
+   if(state.users[n]){const d=state.users[n];for(const kk in d){if(!(kk in u))delete d[kk]}for(const kk in u)d[kk]=u[kk]}
+   else state.users[n]=u;
+  }
+  fbAfterApply();
+ }catch(e){console.warn('fb users',e);fbApplying=false}});
+ fbDb.ref('chats').on('value',s=>{try{
+  fbApplying=true;
+  const v=s.val()||{};
+  for(const k in v)state.chats[k]=fbChatIn(v[k]);
+  fbAfterApply();
+ }catch(e){console.warn('fb chats',e);fbApplying=false}});
+ fbDb.ref('market').on('value',s=>{try{
+  fbApplying=true;
+  const v=s.val()||{};
+  for(const id in v)state.market[id]=v[id];
+  fbAfterApply();
+ }catch(e){console.warn('fb market',e);fbApplying=false}});
+ fbDb.ref('collections').on('value',s=>{try{
+  fbApplying=true;
+  const v=s.val()||{};
+  state.collections=state.collections||{};
+  for(const cn in v)state.collections[cn]=v[cn];
+  fbAfterApply();
+ }catch(e){console.warn('fb collections',e);fbApplying=false}});
+ fbDb.ref('meta').on('value',s=>{try{
+  fbApplying=true;
+  const v=s.val()||{};
+  if(v.nft)state.nft=v.nft;
+  if('lim' in v)state.lim=v.lim;
+  if(v.creatorPaid)state.creatorPaid=true;
+  fbPrev=snap();fbApplying=false;save();
+ }catch(e){console.warn('fb meta',e);fbApplying=false}});
+ for(const sec of ['read','pinned','hidden','blocks']){
+  fbDb.ref(sec).on('value',s=>{try{
+   fbApplying=true;
+   const v=s.val()||{};
+   for(const n in v)state[sec][n]=v[n];
+   fbAfterApply();
+  }catch(e){console.warn('fb '+sec,e);fbApplying=false}});
+ }
+}
+
 function load(){
  try{state=JSON.parse(localStorage.getItem('stargift_state'))}catch(e){}
  if(!state||!state.users) state={users:{},chats:{},read:{},nft:1000,mtime:0};
@@ -459,34 +586,20 @@ function load(){
  state.blocks=state.blocks||{};
  for(const cn in state.collections)state.collections[cn]=(state.collections[cn]||[]).filter(c=>c&&c.id&&Array.isArray(c.gifts));
  migrateChatKeys();
+ for(const k in state.chats){const list=state.chats[k];if(!Array.isArray(list))continue;list.forEach(m=>{if(m&&!m.id)m.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)+Math.random().toString(36).slice(2,5)})}
  payCreator();
 }
-
-function migrateChatKeys(){
- const sorted=k=>{const p=(k||'').split('|');if(p.length!==2)return null;return [p[0],p[1]].sort().join('|')};
- const chats={},merged={};
- const keys=Object.keys(state.chats||{}).sort((a,b)=>((state.chats[b]||[]).slice(-1)[0]||{}).mtime-((state.chats[a]||[]).slice(-1)[0]||{}).mtime);
- for(const k of keys){const sk=sorted(k);if(!sk||sk===k){if(sk)chats[k]=state.chats[k];continue}
-  if(chats[sk]){chats[sk]=(chats[sk]||[]).concat(state.chats[k]||[]).sort((a,b)=>(a.mtime||0)-(b.mtime||0));merged[sk]=true}
-  else chats[sk]=state.chats[k];
- }
- state.chats=chats;
- const mv=obj=>{if(!obj)return;const out={};for(const k in obj){const sk=sorted(k);if(!sk)continue;const a=obj[k],b=out[sk];out[sk]=(typeof a==='number'&&typeof b==='number')?Math.max(a,b):(a||b)};return out};
- for(const who of Object.keys(state.read||{}))state.read[who]=mv(state.read[who])||{};
- if(state.pinned)state.pinned=mv(state.pinned);
- if(state.hidden)state.hidden=mv(state.hidden);
-}
-
-const CREATOR_NICK='Creator';
 function payCreator(){
  if(state.creatorPaid)return;
- const c=state.users[CREATOR_NICK];
- if(c){c.stars=(c.stars||0)+1000;state.creatorPaid=true;save();}
-
+ let target=null;
+ if(CREATOR_NICK&&state.users[CREATOR_NICK])target=state.users[CREATOR_NICK];
+ if(!target){let best=Infinity;for(const n in state.users){const r=state.users[n].reg||Infinity;if(r<best){best=r;target=state.users[n]}}}
+ if(target){target.stars=(target.stars||0)+1000;state.creatorPaid=true;save();}
 }
 function save(){
  state.mtime=Date.now();
  localStorage.setItem('stargift_state',JSON.stringify(state));
+ try{fbSync()}catch(e){console.warn('fb sync',e)}
 }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fmtTime(t){return new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
@@ -565,7 +678,7 @@ function markRead(k){
  state.read[me.nick][k]=Date.now();
  return had;
 }
-function pushMsg(k,m){if(!state.chats[k])state.chats[k]=[];state.chats[k].push(m)}
+function pushMsg(k,m){if(!m.id)m.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(!state.chats[k])state.chats[k]=[];state.chats[k].push(m)}
 
 function renderMe(){
  const h=document.getElementById('meHead');
@@ -760,19 +873,18 @@ function openOffer(){
  const parts=view.k.split('|');
  const other=parts[0]===me.nick?parts[1]:parts[0];
  const su=state.users[other]||{gifts:[]};
- const seen={},list=[];
- (su.gifts||[]).forEach(r=>{if(!r.gift||r.exch||r.listed)return;if(seen[r.gift])return;seen[r.gift]=r;list.push(r);});
- const tiles=list.map(r=>{
-  const g=GIFTS[r.gift];
-  return '<div class="ctile" onclick="selOfferGift(\''+r.gift+'\')">'+animGift(r.gift,52,r)+
-   '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+
-   (r.lnum?' <span class="gc-num">'+esc(r.lnum)+'</span>':(r.num?' <span class="gc-num">'+esc(r.num)+'</span>':''))+'</div>'+
-   '<div class="ctp">'+g.price+' ⭐</div></div>';
+ const ownedG=gid=>(su.gifts||[]).some(r=>r.gift===gid&&!r.exch&&!r.listed);
+ const tiles=GIFT_ORDER.map(gid=>{
+  const g=GIFTS[gid];
+  const ok=ownedG(gid);
+  return '<div class="ctile'+(ok?'':' dimm')+'" '+(ok?'onclick="selOfferGift(\''+gid+'\')"':'')+'>'+animGift(gid,52)+
+   '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div>'+
+   '<div class="ctp">'+g.price+' ⭐</div>'+(ok?'':'<div class="ctno">нет в наличии</div>')+'</div>';
  }).join('');
  openModal('<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="mtitle">🤝 Предложение сделки</div>'+
-  '<div style="text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px">Подарки, которые есть у @'+esc(other)+'</div>'+
-  '<div class="cgrid">'+(tiles||'<div style="text-align:center;color:var(--mut);padding:20px">У собеседника пока нет подарков для обмена</div>')+'</div>');
+  '<div style="text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px">Выберите подарок, который хотите купить у собеседника</div>'+
+  '<div class="cgrid">'+tiles+'</div>');
 }
 function selOfferGift(gid){
  offerSel=gid;
@@ -994,8 +1106,6 @@ function doSendGift(gid){
  const toNick=document.getElementById('mgTo').value;
  if(toNick!=='__me__'&&isBlocked(me.nick,toNick)){toast('Пользователь заблокирован');return}
  if(toNick!=='__me__'&&isBlocked(toNick,me.nick)){toast('Вы заблокированы этим пользователем');return}
- const dest=toNick==='__me__'?me.nick:toNick;
- if(!state.users[dest]){toast('Получатель не найден');return}
  const cap=document.getElementById('mgCap').value.trim();
  me.stars-=g.price;
  let num=null;
@@ -1036,14 +1146,12 @@ function openExchange(id){
 function doExchange(id){
  const rec=findGiftRec(id);
  if(!rec||rec.exch)return;
- if(rec.to!==me.nick){toast('Это не ваш подарок');return}
+ if(rec.to!==me.nick){toast('Это не ваш подарок');return};
  const g=GIFTS[rec.gift];
  const back=Math.floor(g.price*(1-COMMISSION));
  me.stars+=back;
  rec.exch=true;
- for(const nick in state.users){(state.users[nick].gifts||[]).forEach(x=>{if(x.id===id){x.exch=true;x.listed=false;}});}
- delete state.market[id];
- syncGiftMsg(id,{listed:false});
+ for(const nick in state.users){(state.users[nick].gifts||[]).forEach(x=>{if(x.id===id)x.exch=true;});}
  for(const k in state.chats){(state.chats[k]||[]).forEach(m=>{if(m.type==='gift'&&m.id===id){m.exch=true;m.exNote=back;}});}
  save();closeModal();refreshAll();
  toast('Обменяно: +'+back+' ⭐');
@@ -1361,6 +1469,7 @@ document.addEventListener('click',e=>{
 
 /* ================= СТАРТ ================= */
 load();
+fbInit();
 const savedNick=localStorage.getItem('stargift_me');
 if(savedNick&&state.users[savedNick]) enterApp(savedNick);
 </script>
