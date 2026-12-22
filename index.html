@@ -47,8 +47,6 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .ctime{font-size:11px;color:var(--mut);font-weight:400;white-space:nowrap}
 .csub{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .cbadge{background:#ef5350;color:#fff;font-size:11px;border-radius:10px;padding:1px 7px;font-weight:700}
-.fbdot{padding:8px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
-.fbdot.ok{color:#7be3a0}
 #main{flex:1;display:flex;flex-direction:column;min-width:0}
 #welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mut);gap:10px}
 #welcome .big{font-size:56px}
@@ -298,6 +296,12 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .ocard .gw{flex-shrink:0}
 .ocard .gw svg{width:92px;height:92px;max-width:none}
 .ostat{margin-top:10px;background:rgba(0,0,0,.28);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#fff;text-align:center}
+.phead{position:relative}
+.backfl{position:absolute;left:14px;top:14px;z-index:5}
+.cmenu{background:none;border:none;color:var(--mut);font-size:15px;padding:2px 4px;flex-shrink:0;cursor:pointer}
+.cmenu:hover{color:var(--txt)}
+.ctile.dimm{opacity:.45;cursor:not-allowed}
+.ctno{font-size:9px;color:#ff9d9d}
 </style>
 </head>
 <body>
@@ -343,8 +347,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
   <div id="meHead"></div>
   <div id="searchWrap"><input id="search" placeholder="🔍 Поиск людей по нику" oninput="renderChatList()"></div>
   <div id="chatList"></div>
-  <div id="fbDot" class="fbdot">● Локальный режим</div>
- </aside>
+   </aside>
  <main id="main"></main>
 </div>
 
@@ -353,11 +356,6 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 
 <script>
 'use strict';
-/* ================= НАСТРОЙКИ FIREBASE =================
-   Вставь свои значения из Firebase Console:
-   Project settings → Your apps → веб-приложение → config.
-   Пока здесь заглушки — всё работает локально. */
-const FIREBASE_CONFIG={apiKey:"AIzaSyBxNPdINjCr8EHi_1IFkZiNFbkktjjzgPg",databaseURL:"https://stargram-3a605-default-rtdb.firebaseio.com",projectId:"stargram-3a605"};
 
 const BOT='__bot__';
 const COMMISSION=0.10;
@@ -444,70 +442,27 @@ function giftBadges(m){
 }
 
 /* ================= СОСТОЯНИЕ ================= */
-let state=null, me=null, view=null, fbRef=null, fbPushT=null;
+let state=null, me=null, view=null;
 let editAvatar={type:'emoji',emoji:'😊',bg:'#4A7DFF'};
 
 function load(){
  try{state=JSON.parse(localStorage.getItem('stargift_state'))}catch(e){}
  if(!state||!state.users) state={users:{},chats:{},read:{},nft:1000,mtime:0};
- for(const k in state.users){const u=state.users[k];u.gifts=u.gifts||[];u.stars=u.stars||0;}
+ for(const k in state.users){const u=state.users[k];u.gifts=u.gifts||[];u.stars=u.stars||0;u.avatar=u.avatar||{type:'emoji',emoji:'😊',bg:'#4A7DFF'};}
  state.read=state.read||{};
  state.nft=state.nft||1000;
  state.lim=state.lim||0;
  state.market=state.market||{};
  state.collections=state.collections||{};
+ state.pinned=state.pinned||{};
+ state.hidden=state.hidden||{};
+ state.blocks=state.blocks||{};
  for(const cn in state.collections)state.collections[cn]=(state.collections[cn]||[]).filter(c=>c&&c.id&&Array.isArray(c.gifts));
 }
 function save(){
  state.mtime=Date.now();
  localStorage.setItem('stargift_state',JSON.stringify(state));
- fbPush();
 }
-function fbInit(){
- const c=FIREBASE_CONFIG;
- if(!(c.apiKey&&c.apiKey.indexOf('PASTE')<0&&c.databaseURL&&c.databaseURL.indexOf('PASTE')<0))return;
- function go(){
-  try{
-   firebase.initializeApp(c);
-   fbRef=firebase.database().ref('stargift');
-   fbRef.child('mtime').on('value',s=>{
-    const t=s.val();
-    if(t&&t>state.mtime){
-     fbRef.child('state').once('value',s2=>{
-      const r=s2.val();
-      if(r&&r.mtime>state.mtime){
-       state=r;
-       for(const k in state.users){const u=state.users[k];u.gifts=u.gifts||[];u.stars=u.stars||0;}
-       localStorage.setItem('stargift_state',JSON.stringify(state));
-       if(me) me=state.users[me.nick]||me;
-       refreshAll();
-      }
-     });
-    }
-   });
-   const d=document.getElementById('fbDot');
-   d.classList.add('ok'); d.textContent='● Firebase подключён';
-  }catch(e){console.warn(e)}
- }
- if(window.firebase&&firebase.apps){go();return}
- const s1=document.createElement('script');
- s1.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js';
- s1.onerror=()=>console.warn('Firebase SDK недоступен — работаем локально');
- s1.onload=()=>{
-  const s2=document.createElement('script');
-  s2.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js';
-  s2.onerror=()=>console.warn('Firebase SDK недоступен — работаем локально');
-  s2.onload=()=>{try{go()}catch(e){console.warn(e)}};
-  document.head.appendChild(s2);
- };
- document.head.appendChild(s1);
-}
-function fbPush(){
- if(!fbRef)return;
- clearTimeout(fbPushT);
- fbPushT=setTimeout(()=>{try{fbRef.child('state').set(state);fbRef.child('mtime').set(state.mtime);}catch(e){}},400);
-}
-
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fmtTime(t){return new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2400)}
@@ -581,7 +536,9 @@ function unread(k){
 }
 function markRead(k){
  state.read[me.nick]=state.read[me.nick]||{};
+ const had=(state.chats[k]||[]).some(m=>m.mtime>(state.read[me.nick][k]||0)&&m.from!==me.nick);
  state.read[me.nick][k]=Date.now();
+ return had;
 }
 function pushMsg(k,m){if(!state.chats[k])state.chats[k]=[];state.chats[k].push(m)}
 
@@ -611,10 +568,11 @@ function chatListItems(){
   if(parts[0]!==me.nick&&parts[1]!==me.nick)continue;
   const u=state.users[other];
   if(!u)continue;
+  if(state.hidden[me.nick]&&state.hidden[me.nick][k])continue;
   const msgs=state.chats[k];
   const last=msgs[msgs.length-1];
   const prev=last?(last.type==='gift'?'🎁 '+GIFTS[last.gift].name:(last.type==='offer'?'🤝 Куплю '+GIFTS[last.gift].name+' за '+last.price+' ⭐':last.text)):'';
-  items.push({k:k,name:other,sub:prev,time:last?last.mtime:0,u:u});
+  items.push({k:k,name:other,sub:prev,time:last?last.mtime:0,u:u,pin:(state.pinned[me.nick]||{})[k]});
  }
  if(q){
   const found=Object.values(state.users).filter(u=>u.nick.toLowerCase().indexOf(q)===0&&u.nick!==me.nick);
@@ -624,7 +582,7 @@ function chatListItems(){
   const exact=Object.values(state.users).find(u=>u.nick.toLowerCase()===q&&u.nick!==me.nick);
   if(exact&&!items.some(i=>i.name===exact.nick)) items.push({k:chatKey(me.nick,exact.nick),name:exact.nick,sub:'Написать сообщение',u:exact,search:true});
  }
- items.sort((a,b)=>(b.bot?1e15:(b.time||0))-((a.bot?1e15:(a.time||0))));
+ items.sort((a,b)=>(b.bot?1e15:(b.pin?9e14:(b.time||0)))-((a.bot?1e15:(a.pin?9e14:(a.time||0)))));
  return items;
 }
 function renderChatList(){
@@ -634,15 +592,15 @@ function renderChatList(){
   const un=unread(i.k);
   return '<div class="citem '+(selK===i.k?'sel':'')+'" onclick="'+(i.mkt?'openMarket()':'openChat(\''+i.k+'\')')+'">'+
    avatarEl(i.bot?{avatar:{type:'emoji',emoji:i.mkt?'🛒':'🎁',bg:i.mkt?'#4A7DFF':'#E8A10C'}}:i.u,'sml')+
-   '<div class="cmain"><div class="cname"><span>'+esc(i.name)+'</span><span class="ctime">'+(i.time?fmtTime(i.time):'')+'</span></div>'+
+   '<div class="cmain"><div class="cname"><span>'+(i.pin?'📌 ':'')+esc(i.name)+'</span><span class="ctime">'+(i.time?fmtTime(i.time):'')+'</span></div>'+
    '<div class="csub">'+esc(i.sub)+'</div></div>'+
-   (un?'<span class="cbadge">'+un+'</span>':'')+'</div>';
+   (un?'<span class="cbadge">'+un+'</span>':'')+
+   '<button class="cmenu" onclick="openChatMenu(event,\''+i.k+'\')">⋮</button></div>';
  }).join('');
 }
 function openChat(k){
  view={type:'chat',k:k};
- markRead(k);
- save();
+ if(markRead(k))save();
  document.body.classList.add('chatopen');
  refreshAll();
 }
@@ -682,8 +640,7 @@ function renderChat(){
  const isBot=k.split('|')[1]===BOT;
  const otherNick=isBot?null:(k.split('|')[0]===me.nick?k.split('|')[1]:k.split('|')[0]);
  const other=otherNick?state.users[otherNick]:null;
- markRead(k);
- save();
+ if(markRead(k))save();
  const msgs=state.chats[k]||[];
  let head;
  if(isBot){
@@ -693,7 +650,7 @@ function renderChat(){
  }else{
   head='<button class="icbtn" id="backBtn" onclick="closeChatMob()">←</button>'+
    '<span onclick="openProfile(\''+otherNick+'\')" style="cursor:pointer;display:flex;gap:10px;align-items:center;flex:1;min-width:0">'+
-   avatarEl(other,'mid')+'<div class="hname"><div class="hnick">'+esc(otherNick)+'</div><div class="hsub">онлайн</div></div></span>'+
+   avatarEl(other,'mid')+'<div class="hname"><div class="hnick">'+esc(otherNick)+'</div><div class="hsub">'+(isBlocked(me.nick,otherNick)||isBlocked(otherNick,me.nick)?'🚫 заблокирован':'онлайн')+'</div></div></span>'+
    '<button class="icbtn" title="Профиль" onclick="openProfile(\''+otherNick+'\')">👤</button>'+
    '<button class="icbtn" title="Подарить" onclick="openGiftSend(null,\''+otherNick+'\')">🎁</button>';
  }
@@ -719,10 +676,32 @@ function renderChat(){
  const ma=document.getElementById('msgs');ma.scrollTop=ma.scrollHeight;
 }
 function closeChatMob(){document.body.classList.remove('chatopen');view=null;refreshAll()}
+function isBlocked(a,b){return !!(state.blocks[a]&&state.blocks[a][b])}
+function canWrite(a,b){return a&&b&&a!==b&&!isBlocked(a,b)&&!isBlocked(b,a)}
+function ensurePins(){state.pinned[me.nick]=state.pinned[me.nick]||{};state.hidden[me.nick]=state.hidden[me.nick]||{}}
+function openChatMenu(e,k){
+ e.stopPropagation();
+ const other=k.split('|')[0]===me.nick?k.split('|')[1]:k.split('|')[0];
+ const isBot=other===BOT;
+ const pinned=(state.pinned[me.nick]||{})[k];
+ let html='<button class="mclose" onclick="closeModal()">✕</button><div class="mtitle">💬 '+esc(isBot?'Бот':other)+'</div>';
+ if(!isBot)html+='<div class="mbtns"><button class="mb3" onclick="pinChat(\''+k+'\')">'+(pinned?'📍 Открепить':'📌 Закрепить')+'</button></div>';
+ html+='<div class="mbtns"><button class="mb3" onclick="clearChat(\''+k+'\')">🧹 Очистить</button></div>'+
+  '<div class="mbtns"><button class="mb3" onclick="delChat(\''+k+'\')">🗑 Удалить</button></div>';
+ if(!isBot)html+='<div class="mbtns"><button class="mb3" onclick="toggleBlock(\''+other+'\')">🚫 '+(isBlocked(me.nick,other)?'Разблокировать':'Заблокировать')+'</button></div>';
+ openModal(html);
+}
+function pinChat(k){ensurePins();state.pinned[me.nick][k]=!state.pinned[me.nick][k];save();closeModal();refreshAll();toast(state.pinned[me.nick][k]?'Чат закреплён 📌':'Чат откреплён')}
+function clearChat(k){state.chats[k]=[];if(state.read[me.nick])state.read[me.nick][k]=0;save();closeModal();refreshAll();toast('История очищена 🧹')}
+function delChat(k){delete state.chats[k];if(state.read[me.nick])delete state.read[me.nick][k];ensurePins();delete state.pinned[me.nick][k];if(view&&view.k===k){view=null;document.body.classList.remove('chatopen')}save();closeModal();refreshAll();toast('Чат удалён 🗑')}
+function toggleBlock(nick){if(nick===BOT)return;state.blocks[me.nick]=state.blocks[me.nick]||{};if(state.blocks[me.nick][nick])delete state.blocks[me.nick][nick];else state.blocks[me.nick][nick]=true;save();closeModal();refreshAll();toast(isBlocked(me.nick,nick)?'@'+nick+' заблокирован 🚫':'@'+nick+' разблокирован ✅')}
 function sendTextMsg(){
  const inp=document.getElementById('msgInput');
  const t=inp.value.trim();
  if(!t)return;
+ const oth=view.k.split('|')[0]===me.nick?view.k.split('|')[1]:view.k.split('|')[0];
+ if(oth!==BOT&&isBlocked(me.nick,oth)){toast('Разблокируйте пользователя, чтобы писать');return}
+ if(oth!==BOT&&isBlocked(oth,me.nick)){toast('Вы заблокированы этим пользователем');return}
  pushMsg(view.k,{type:'text',from:me.nick,text:t,mtime:Date.now()});
  inp.value='';
  save();renderChat();renderChatList();
@@ -738,6 +717,8 @@ function offerMsgEl(m){
  if(incoming){
   btns='<div class="gc-btns"><button onclick="acceptOffer(\''+m.id+'\')">Продать за '+m.price+' ⭐</button>'+
        '<button onclick="rejectOffer(\''+m.id+'\')">Отклонить</button></div>';
+ }else if(own&&m.status==='wait'){
+  btns='<div class="ostat">⏳ Ожидает ответа…</div><div class="gc-btns"><button onclick="rejectOffer(\''+m.id+'\')">✕ Отменить</button></div>';
  }else{
   const st=m.status==='accept'?'✅ Сделка состоялась':(m.status==='reject'?'❌ Предложение отклонено':'⏳ Ожидает ответа…');
   btns='<div class="ostat">'+st+'</div>';
@@ -751,11 +732,16 @@ function offerMsgEl(m){
 }
 let offerSel=null;
 function openOffer(){
+ const parts=view.k.split('|');
+ const other=parts[0]===me.nick?parts[1]:parts[0];
+ const su=state.users[other]||{gifts:[]};
+ const ownedG=gid=>(su.gifts||[]).some(r=>r.gift===gid&&!r.exch&&!r.listed);
  const tiles=GIFT_ORDER.map(gid=>{
   const g=GIFTS[gid];
-  return '<div class="ctile" onclick="selOfferGift(\''+gid+'\')">'+animGift(gid,52)+
+  const ok=ownedG(gid);
+  return '<div class="ctile'+(ok?'':' dimm')+'" '+(ok?'onclick="selOfferGift(\''+gid+'\')"':'')+'>'+animGift(gid,52)+
    '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div>'+
-   '<div class="ctp">'+g.price+' ⭐</div></div>';
+   '<div class="ctp">'+g.price+' ⭐</div>'+(ok?'':'<div class="ctno">нет в наличии</div>')+'</div>';
  }).join('');
  openModal('<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="mtitle">🤝 Предложение сделки</div>'+
@@ -778,7 +764,9 @@ function sendOffer(){
  const parts=view.k.split('|');
  const to=parts[0]===me.nick?parts[1]:parts[0];
  if(!state.users[to]){toast('Собеседник не найден');return}
- offerSel=offerSel||'bear';
+ if(isBlocked(me.nick,to)){toast('Разблокируйте пользователя, чтобы писать');return}
+ if(isBlocked(to,me.nick)){toast('Вы заблокированы этим пользователем');return}
+ if(!offerSel){toast('Выберите подарок');return}
  pushMsg(view.k,{type:'offer',id:'o'+Date.now()+Math.random().toString(36).slice(2,7),
   from:me.nick,to:to,gift:offerSel,price:p,
   note:document.getElementById('offNote').value.trim(),status:'wait',mtime:Date.now()});
@@ -814,7 +802,7 @@ let pstate={tab:'gifts',col:null};
 function openProfile(nick){
  pstate={tab:'gifts',col:null};
  view={type:'profile',nick:nick};
- document.body.classList.remove('chatopen');
+ document.body.classList.add('chatopen');
  refreshAll();
 }
 function renderProfile(){
@@ -834,7 +822,8 @@ function renderProfile(){
  if(u.about)info+='<div class="pil" style="display:block">О себе <span>'+esc(u.about)+'</span></div>';
  let btnsRow;
  if(self)btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="openEditProfile()">✏️ Редактировать</button></div>';
- else btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p1" onclick="openChat(\''+chatKey(me.nick,nick)+'\')">💌 Написать</button><button class="p2" onclick="openGiftSend(null,\''+nick+'\')">🎁 Подарить</button></div>';
+ else if(canWrite(me.nick,nick))btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p1" onclick="openChat(\''+chatKey(me.nick,nick)+'\')">💌 Написать</button><button class="p2" onclick="openGiftSend(null,\''+nick+'\')">🎁 Подарить</button></div>';
+ else btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="toggleBlock(\''+nick+'\')">✅ Разблокировать</button></div>';
  let body='';
  if(pstate.tab==='posts')body='<div class="ptbody"><div class="pnote">Функция постов скоро появится ✍️</div></div>';
  else if(pstate.tab==='arch'){
@@ -863,7 +852,7 @@ function renderProfile(){
    }).join('')+'</div>':'<div class="pnote">'+(csel?'В коллекции пока пусто':'Подарков пока нет'+(self?'. Загляни к боту «Подарки» 🎁':''))+'</div>');
   body='<div class="ptbody">'+chips+grid+'</div>';
  }
- const html='<div id="profileWrap"><div class="phead">'+
+ const html='<div id="profileWrap"><div class="phead"><button class="icbtn backfl" onclick="closeChatMob()">←</button>'+
   '<div class="pavwrap">'+avatarEl(u,'big')+
    pinned.map((r,i)=>'<div class="pgfloat '+pos[i]+'" title="'+esc(GIFTS[r.gift].name)+'" '+(self?'onclick="openGiftMenu(\''+r.id+'\')"':'')+'>'+animGift(r.gift,34,r)+'</div>').join('')+
   '</div>'+
@@ -977,6 +966,8 @@ function doSendGift(gid){
  const g=GIFTS[gid];
  if(me.stars<g.price){toast('Не хватает звёзд');return}
  const toNick=document.getElementById('mgTo').value;
+ if(toNick!=='__me__'&&isBlocked(me.nick,toNick)){toast('Пользователь заблокирован');return}
+ if(toNick!=='__me__'&&isBlocked(toNick,me.nick)){toast('Вы заблокированы этим пользователем');return}
  const cap=document.getElementById('mgCap').value.trim();
  me.stars-=g.price;
  let num=null;
@@ -1340,7 +1331,6 @@ document.addEventListener('click',e=>{
 
 /* ================= СТАРТ ================= */
 load();
-fbInit();
 const savedNick=localStorage.getItem('stargift_me');
 if(savedNick&&state.users[savedNick]) enterApp(savedNick);
 </script>
