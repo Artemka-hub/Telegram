@@ -375,6 +375,9 @@ const GIFTS={
 cola:{name:'Кола',price:250,grad:['#FFDAD5','#E8302A'],nft:true,limited:true}
 };
 const GIFT_ORDER=['bear','heart','gift','rocket','bouquet','ring','cup','icecream','cola'];
+const LIM_SUPPLY={icecream:300000,cola:500000,DEFAULT:350000};
+function limSupply(gid){return LIM_SUPPLY[gid]!==undefined?LIM_SUPPLY[gid]:LIM_SUPPLY.DEFAULT;}
+function limUsedCount(gid){return ((state.limUsed||{})[gid]||[]).length;}
 const EMOJIS=['🧸','❤️','🎁','🚀','💐','💍','🏆','🍦','😊','😎','🥳','🐱','🐶','🦊','🐼','🐯','🦁','🐸','🌟','🔥','⚡','🌈','🍕','🍩','🎮','⚽','🎧','🚗','🦄','🐻','🦖','🍉'];
 const AV_COLORS=['#FF7BA9','#FF9D2E','#FFD34D','#57B368','#57C2E8','#4A7DFF','#B57BFF','#FF5A6E','#8FE3C0','#E8A10C','#95A5C6','#FF87C3'];
 
@@ -456,6 +459,7 @@ function load(){
  state.read=state.read||{};
  state.nft=state.nft||1000;
  state.lim=state.lim||0;
+ state.limUsed=state.limUsed||{};
  state.market=state.market||{};
  state.collections=state.collections||{};
  state.pinned=state.pinned||{};
@@ -464,6 +468,7 @@ function load(){
  state.chatGone=state.chatGone||{};
  state.marketGone=state.marketGone||{};
  for(const cn in state.collections)state.collections[cn]=(state.collections[cn]||[]).filter(c=>c&&c.id&&Array.isArray(c.gifts));
+ applyReset150();
  migrateChatKeys();
  payCreator();
 }
@@ -491,7 +496,31 @@ function payCreator(){
  if(c){c.stars=(c.stars||0)+1000;state.creatorPaid=true;save();}
 
 }
+function creatorBonus(){
+ if(!me||me.nick!==CREATOR_NICK)return;
+ me.stars+=1000;save();refreshAll();toast('+1000 звёзд 🌟');
+}
 function removeMarket(id){if(state.market[id]){state.marketGone[id]=Date.now();delete state.market[id];}}
+function nextLimNum(gid){
+ const supply=limSupply(gid);
+ const used=state.limUsed=(state.limUsed||{});
+ const arr=used[gid]=(used[gid]||[]);
+ if(arr.length>=supply)return null;
+ let n=null;
+ for(let t=0;t<60;t++){const x=1+Math.floor(Math.random()*supply);if(arr.indexOf(x)<0){n=x;break}}
+ if(n===null){for(let x=1;x<=supply;x++){if(arr.indexOf(x)<0){n=x;break}}}
+ if(n===null)return null;
+ arr.push(n);
+ return n;
+}
+function applyReset150(){
+ if(state.rv==='r2')return;
+ for(const nick in state.users){const u=state.users[nick];u.gifts=[];u.stars=150;}
+ for(const k in state.chats){state.chats[k]=(state.chats[k]||[]).filter(m=>m.type!=='gift');}
+ state.market={};state.collections={};state.pinned={};
+ state.nft=1000;state.lim=0;state.limUsed={};
+ state.rv='r2';save();
+}
 function save(){
  state.mtime=Date.now();
  if(me&&state.users[me.nick])state.users[me.nick]._m=Date.now();
@@ -857,7 +886,7 @@ function renderProfile(){
  if(self)info+='<div class="pil">⭐ Баланс <span class="pgold">'+u.stars+' звёзд</span></div>';
  if(u.about)info+='<div class="pil" style="display:block">О себе <span>'+esc(u.about)+'</span></div>';
  let btnsRow;
- if(self)btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="openEditProfile()">✏️ Редактировать</button></div>';
+ if(self)btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="openEditProfile()">✏️ Редактировать</button>'+(me.nick===CREATOR_NICK?'<button class="p1" onclick="creatorBonus()">🌟 +1000 ⭐</button>':'')+'</div>';
  else if(canWrite(me.nick,nick))btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p1" onclick="openChat(\''+chatKey(me.nick,nick)+'\')">💌 Написать</button><button class="p2" onclick="openGiftSend(null,\''+nick+'\')">🎁 Подарить</button></div>';
  else btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="toggleBlock(\''+nick+'\')">✅ Разблокировать</button></div>';
  let body='';
@@ -1051,7 +1080,8 @@ function doExchange(id){
  const back=Math.floor(g.price*(1-COMMISSION));
  me.stars+=back;
  rec.exch=true;
- for(const nick in state.users){(state.users[nick].gifts||[]).forEach(x=>{if(x.id===id){x.exch=true;x.listed=false;}});}
+ for(const nick in state.users){const arr=state.users[nick].gifts||[];const ix=arr.findIndex(x=>x.id===id);if(ix>=0)arr.splice(ix,1);}
+ for(const cn in state.collections){(state.collections[cn]||[]).forEach(c=>{c.gifts=(c.gifts||[]).filter(gid=>gid!==id);});}
  removeMarket(id);
  syncGiftMsg(id,{listed:false});
  for(const k in state.chats){(state.chats[k]||[]).forEach(m=>{if(m.type==='gift'&&m.id===id){m.exch=true;m.exNote=back;}});}
@@ -1225,8 +1255,9 @@ function openGiftMenu(id){
   btns+='<div class="mbtns"><button class="mb3" onclick="openAddToCol(\''+id+'\')">📁 В коллекцию</button></div>';
  }
  btns+='<div class="mbtns"><button class="mb3" onclick="openEditCaption(\''+id+'\')">✏️ Подпись</button></div>';
- if(!rec.lim)btns+='<div class="mbtns"><button class="mb1" '+(me.stars<CRAFT_COST||!mine?'disabled':'')+' onclick="doCraft(\''+id+'\')">✨ Крафт за '+CRAFT_COST+' ⭐</button></div>'+
-  '<div style="text-align:center;font-size:12px;color:var(--mut);margin-top:6px">Шанс 50%: вид не изменится (только номер). Иначе выпадает модель и фон.</div>';
+ if(!rec.lim){const left=limSupply(rec.gift)-limUsedCount(rec.gift);
+  btns+='<div class="mbtns"><button class="mb1" '+(me.stars<CRAFT_COST||!mine||left<=0?'disabled':'')+' onclick="doCraft(\''+id+'\')">✨ Крафт за '+CRAFT_COST+' ⭐</button></div>'+
+  '<div style="text-align:center;font-size:12px;color:var(--mut);margin-top:6px">'+(left<=0?'Выпуск лимиток завершён':'Осталось '+left+' из '+limSupply(rec.gift)+' лимиток · Шанс 50%: вид не изменится (только номер), иначе выпадает модель и фон')+'</div>';}
  openModal(
   '<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="gprev" '+gstyle(rec,rec.gift)+'>'+animGift(rec.gift,96,rec)+'</div>'+
@@ -1248,9 +1279,11 @@ function doCraft(id){
  if(rec.exch){toast('Подарок уже обменян');return}
  if(rec.listed){toast('Сначала снимите лот с продажи');return}
  if(me.stars<CRAFT_COST){toast('Не хватает звёзд');return}
+ const num=nextLimNum(rec.gift);
+ if(num===null){toast('Выпуск лимиток этого подарка завершён');return}
  me.stars-=CRAFT_COST;
  const changed=Math.random()<0.5;
- const patch={lim:true,lnum:'#'+(++state.lim)};
+ const patch={lim:true,lnum:'#'+num};
  if(changed){patch.model=weightedPick(LIM_MODELS);patch.bg=weightedPick(LIM_BGS);}
  Object.assign(rec,patch);syncGiftMsg(id,patch);save();closeModal();
  const g=GIFTS[rec.gift];
@@ -1428,6 +1461,12 @@ function mergeUser(l,r,nick){
 }
 function mergeState(v){
  if(!v||typeof v!=='object')return;
+ if(state.rv==='r2'&&(v.rv||'')!=='r2'){
+  const nv=Object.assign({},v,{market:{},collections:{}});
+  if(nv.users){const nu={};for(const n in nv.users){nu[n]=Object.assign({},nv.users[n],{gifts:[]});}nv.users=nu;}
+  v=nv;
+ }
+ if(state.rv!=='r2')applyReset150();
  // пользователи
  const out={};const lu=state.users||{};
  for(const nick in lu)out[nick]=lu[nick];
@@ -1481,6 +1520,8 @@ function mergeState(v){
  // счётчики
  state.nft=Math.max(state.nft||0,v.nft||0);
  state.lim=Math.max(state.lim||0,v.lim||0);
+ state.limUsed=state.limUsed||{};
+ for(const gid in (v.limUsed||{})){const a=state.limUsed[gid]=(state.limUsed[gid]||[]);(v.limUsed[gid]||[]).forEach(x=>{if(a.indexOf(x)<0)a.push(x)});}
  state.creatorPaid=!!(state.creatorPaid||v.creatorPaid);
 }
 function fbApply(v){
