@@ -174,6 +174,20 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .gw.limm-angel svg{filter:url(#limAngel)}
 .gw.limm-angel::after{content:'';position:absolute;inset:-2px;border-radius:14px;box-shadow:0 0 18px rgba(255,255,255,.6),inset 0 0 12px rgba(255,255,255,.35);pointer-events:none}
 .gw.limm-demon svg{filter:url(#limDemon)}
+/* Monster: перекраска банки по вкусу */
+.gw .mflag{display:none}
+.gw.limm-mango .mcan{fill:#F5A623}
+.gw.limm-zero .mcan{fill:#F4F4F4}
+.gw.limm-blue .mcan{fill:#2E7DFF}
+.gw.limm-paradise .mcan{fill:#7ED957}
+.gw.limm-ripper .mcan{fill:#F7D51D}
+.gw.limm-rehab .mcan{fill:#F28C28}
+.gw.limm-mixxd .mcan{fill:#8E44AD}
+.gw.limm-pacific .mcan{fill:#FFB07C}
+.gw.limm-pipeline .mcan{fill:#FF5E7E}
+.gw.limm-usrwb .mcan{fill:#FFFFFF}
+.gw.limm-usrwb .mflag{display:block}
+.gw.limm-usrwb .mlogo{fill:#1D2B6B}
 .gw.limm-demon::after{content:'';position:absolute;inset:-2px;border-radius:14px;box-shadow:0 0 16px rgba(255,60,60,.5),inset 0 0 12px rgba(160,0,0,.4);pointer-events:none}
 #marketWrap{flex:1;overflow-y:auto;padding:18px 16px}
 .mktHead{max-width:980px;margin:0 auto 14px;display:flex;align-items:center;gap:12px}
@@ -303,9 +317,27 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 .ctile.dimm{opacity:.45;cursor:not-allowed}
 .ctno{font-size:9px;color:#ff9d9d}
 .syncstate{font-size:11px;padding:6px 14px 2px;color:var(--mut);letter-spacing:.2px}.syncstate.on{color:#7bd88f}.syncstate.wait{color:#ffd34d}.syncstate.off{color:#ff7a7a}
+
+/* Векторные иконки (heroicons-стиль) */
+.sti,.gii,.tri,.spi{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;background-position:center;background-size:contain;background-repeat:no-repeat}
+.sti{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC94A' d='M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z'/%3E%3C/svg%3E")}
+.gii{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E5484D' d='M3.4 8.2H11.1V11.7H5.2A1.8 1.8 0 0 1 3.4 9.9V8.2ZM20.6 8.2H12.9V11.7H18.8A1.8 1.8 0 0 0 20.6 9.9V8.2ZM4.6 12.9H11.1V20.7H6.4A1.8 1.8 0 0 1 4.6 18.9V12.9ZM19.4 12.9H12.9V20.7H17.6A1.8 1.8 0 0 0 19.4 18.9V12.9ZM9.3 5.1A2.3 2.3 0 1 1 11.6 7.4L10 7.4A2.3 2.3 0 0 1 9.3 5.1ZM14.7 5.1A2.3 2.3 0 1 0 12.4 7.4H14A2.3 2.3 0 0 0 14.7 5.1ZM10.7 3.2h2.6v4.2h-2.6Z'/%3E%3C/svg%3E")}
+.tri{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239AA5B1' fill-rule='evenodd' d='M9.3 4.3c0-.6.5-1.1 1.1-1.1h3.2c.6 0 1.1.5 1.1 1.1v1.3H9.3V4.3ZM4.4 6.7h15.2a1.1 1.1 0 0 1 0 2.2H4.4a1.1 1.1 0 0 1 0-2.2ZM6.4 9.9h11.2l-.7 9.7a2.4 2.4 0 0 1-2.4 2.2H9.5a2.4 2.4 0 0 1-2.4-2.2L6.4 9.9Zm3 2.2h1.7v5.7a.85.85 0 0 1-1.7 0v-5.7Zm3.8 0h1.7v5.7a.85.85 0 0 1-1.7 0v-5.7Z'/%3E%3C/svg%3E")}
+.spi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC94A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.906l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.166-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3Cpath d='M18 15v6'/%3E%3Cpath d='M21 18h-6'/%3E%3C/svg%3E")}
+.buyst{background:none;border:none;padding:0 0 0 5px;font-size:inherit;display:inline-block}
+.buyst .spi{width:16px;height:16px;vertical-align:-3px}
+.cbtn .gii{width:18px;height:18px}
+.p1 .sti{width:15px;height:15px}
+.mtitle .spi{width:20px;height:20px}
 </style>
 </head>
 <body>
+<!-- ЗАМЕТКА АЛИСЕ (невидимая, служебная):
+1) Всегда редактируй ПОСЛЕДНЮЮ версию файла из контейнера и сверяй её с присланной: правки накладывались на старую копию, из-за чего терялись Monster (GIFTS+GIFT_SVG+MONSTER_MODELS), перерисовка подарков и удаление NFT-меток.
+2) Каждый подарок обязан существовать во всех трёх местах: GIFTS (каталог), GIFT_ORDER (порядок), GIFT_SVG (вектор). Удаление записи из GIFTS ломает отрисовку профиля и вкладки «Подарки» у пользователей, у которых остались подарки с этим id.
+3) GIFTS — Proxy с фолбэком {name:'Подарок'}: неизвестный id больше не роняет рендер, но это страховка, а не разрешение удалять подарки.
+4) Модели крафта: у monster — MONSTER_MODELS (вкусы, редкая usrwb с флагом), у остальных — LIM_MODELS; выбор через modelsFor(gid).
+5) Лимиты: LIM_SUPPLY (мороженое 300000, кола 500000, DEFAULT 350000); номера случайные без повторов (nextLimNum); сброс звёзд/подарков одноразовый по маркеру state.rv='r2'. -->
 
 <div id="auth">
  <div class="acard">
@@ -328,7 +360,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
    <label>Ник (латинские буквы, цифры и _, от 5 символов)</label><input id="rgNick" maxlength="20" placeholder="Например: Alex2026">
    <label>Пароль (от 4 символов)</label><input id="rgPass" type="password" placeholder="Пароль">
    <label>Почта для восстановления</label><input id="rgMail" type="email" placeholder="name@mail.com">
-   <button class="abtn" onclick="doRegister()">Создать аккаунт 🎁</button>
+   <button class="abtn" onclick="doRegister()">Создать аккаунт <i class="gii"></i></button>
    <div class="aerr" id="rgErr"></div>
    <div class="abonus">За регистрацию вы получите 100 звёзд</div>
   </div>
@@ -363,7 +395,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
 
 const BOT='__bot__';
 const COMMISSION=0.10;
-const GIFTS={
+const GIFTS=new Proxy({
  bear:{name:'Мишка',price:15,grad:['#FFE7C2','#F2A65A']},
  heart:{name:'Сердце',price:15,grad:['#FFD6DC','#FF4D6D']},
  gift:{name:'Подарок',price:25,grad:['#D6E4FF','#4A7DFF']},
@@ -373,8 +405,8 @@ const GIFTS={
  cup:{name:'Кубок',price:100,grad:['#FFF4CE','#E8A10C']},
  icecream:{name:'Мороженое',price:150,grad:['#FFE3F1','#FF7BA9'],nft:true},
 cola:{name:'Кола',price:250,grad:['#FFDAD5','#E8302A'],nft:true,limited:true},
-monster:{name:'Monster Energy',price:500,grad:['#2E2E33','#0E0E11'],nft:true,limited:true}
-};
+monster:{name:'Monster Energy',price:500,grad:['#D9F76F','#3E7C1B'],limited:true}
+},{get:(t,k)=>Object.prototype.hasOwnProperty.call(t,k)?t[k]:{name:'Подарок',price:0,grad:['#888','#444']}});
 const GIFT_ORDER=['bear','heart','gift','rocket','bouquet','ring','cup','icecream','cola','monster'];
 const LIM_SUPPLY={icecream:300000,cola:500000,DEFAULT:350000};
 function limSupply(gid){return LIM_SUPPLY[gid]!==undefined?LIM_SUPPLY[gid]:LIM_SUPPLY.DEFAULT;}
@@ -385,14 +417,32 @@ const AV_COLORS=['#FF7BA9','#FF9D2E','#FFD34D','#57B368','#57C2E8','#4A7DFF','#B
 /* ================= SVG ПОДАРКОВ ================= */
 const GIFT_SVG={
 bear:'<svg viewBox="0 0 120 120"><defs><radialGradient id="beB" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#F7C97F"/><stop offset="1" stop-color="#CE8636"/></radialGradient><radialGradient id="beL" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#FFEECC"/><stop offset="1" stop-color="#F2BE72"/></radialGradient><radialGradient id="beGl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFEECC" stop-opacity="0"/></radialGradient></defs><g class="anim-bear"><ellipse cx="60" cy="112" rx="36" ry="5" fill="rgba(0,0,0,.3)"/><circle cx="37" cy="27" r="12" fill="url(#beB)"/><circle cx="37" cy="28" r="6.5" fill="#B87534"/><circle cx="83" cy="27" r="12" fill="url(#beB)"/><circle cx="83" cy="28" r="6.5" fill="#B87534"/><circle cx="60" cy="36" r="23" fill="url(#beB)"/><path d="M50 15 q-1 9 2 15" stroke="#B87534" stroke-width="1.6" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/><ellipse cx="60" cy="44" rx="13.5" ry="10" fill="#FFE9BC"/><circle cx="50" cy="34" r="3.2" fill="#2B1B0E"/><circle cx="51.1" cy="32.9" r="1.1" fill="#fff"/><circle cx="70" cy="34" r="3.2" fill="#2B1B0E"/><circle cx="71.1" cy="32.9" r="1.1" fill="#fff"/><ellipse cx="60" cy="41.5" rx="4.6" ry="3.4" fill="#2B1B0E"/><path d="M60 45 v3 M60 48 q-3 3.5 -6.5 1.5 M60 48 q3 3.5 6.5 1.5" stroke="#2B1B0E" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="72" rx="9" ry="15" fill="url(#beB)" transform="rotate(24 36 72)"/><ellipse cx="84" cy="72" rx="9" ry="15" fill="url(#beB)" transform="rotate(-24 84 72)"/><ellipse cx="60" cy="80" rx="25" ry="22" fill="url(#beB)"/><ellipse cx="60" cy="82" rx="14.5" ry="14" fill="url(#beL)"/><path d="M60 70 q1.5 8 0 16" stroke="#C98F3F" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/><circle cx="41" cy="96" r="12" fill="url(#beB)"/><circle cx="79" cy="96" r="12" fill="url(#beB)"/><ellipse cx="41" cy="98" rx="6.5" ry="7.5" fill="#5C3A17"/><circle cx="37" cy="92" r="2.4" fill="#5C3A17"/><circle cx="41" cy="90.5" r="2.4" fill="#5C3A17"/><circle cx="45" cy="92" r="2.4" fill="#5C3A17"/><ellipse cx="79" cy="98" rx="6.5" ry="7.5" fill="#5C3A17"/><circle cx="75" cy="92" r="2.4" fill="#5C3A17"/><circle cx="79" cy="90.5" r="2.4" fill="#5C3A17"/><circle cx="83" cy="92" r="2.4" fill="#5C3A17"/><ellipse cx="60" cy="79" rx="19" ry="16" fill="url(#beGl)" opacity=".7"/></g></svg>',
-heart:'<svg viewBox="0 0 120 120"><defs><radialGradient id="heG" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#FF9EC2"/><stop offset=".5" stop-color="#F0568E"/><stop offset="1" stop-color="#C81E58"/></radialGradient><linearGradient id="heR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset=".5" stop-color="#FFC63E"/><stop offset="1" stop-color="#E09A0C"/></linearGradient></defs><g class="anim-heart"><ellipse cx="62" cy="104" rx="30" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M62 98 C36 79 20 62 20 44 C20 30 31 21 43 21 C52 21 59 27 62 34 C65 27 72 21 81 21 C93 21 104 30 104 44 C104 62 88 79 62 98 Z" fill="url(#heG)"/><ellipse cx="42" cy="38" rx="10" ry="15" fill="rgba(255,255,255,.35)" transform="rotate(-24 42 38)"/><ellipse cx="79" cy="72" rx="14" ry="10" fill="rgba(0,0,0,.12)" transform="rotate(40 79 72)"/><ellipse cx="49" cy="29" rx="12" ry="7.5" fill="url(#heR)" transform="rotate(-22 49 29)"/><ellipse cx="75" cy="29" rx="12" ry="7.5" fill="url(#heR)" transform="rotate(22 75 29)"/><path d="M57 35 Q50 44 45 49 L54 47.5 Q57 41 60.5 36.5 Z" fill="#D8940C"/><path d="M67 35 Q74 44 79 49 L70 47.5 Q67 41 63.5 36.5 Z" fill="#D8940C"/><circle cx="62" cy="32" r="5.5" fill="#F2B62E"/><circle cx="60.3" cy="30.3" r="1.9" fill="rgba(255,255,255,.65)"/></g></svg>',
-gift:'<svg viewBox="0 0 120 120"><defs><linearGradient id="gbR1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F05555"/><stop offset="1" stop-color="#C41E1E"/></linearGradient><linearGradient id="gbR2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E23B3B"/><stop offset="1" stop-color="#A51515"/></linearGradient><linearGradient id="gbY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#E8A10C"/></linearGradient></defs><g class="anim-gift"><ellipse cx="60" cy="106" rx="30" ry="4.5" fill="rgba(0,0,0,.3)"/><rect x="27" y="54" width="66" height="46" rx="6" fill="url(#gbR2)"/><rect x="22" y="38" width="76" height="18" rx="5" fill="url(#gbR1)"/><rect x="51" y="38" width="18" height="62" fill="url(#gbY)"/><rect x="53.5" y="38" width="4" height="62" fill="rgba(255,255,255,.3)"/><ellipse cx="47" cy="30" rx="15" ry="9.5" fill="url(#gbY)" transform="rotate(-24 47 30)"/><ellipse cx="73" cy="30" rx="15" ry="9.5" fill="url(#gbY)" transform="rotate(24 73 30)"/><circle cx="60" cy="35.5" r="6.5" fill="#E09A0C"/><circle cx="58" cy="33.5" r="2" fill="rgba(255,255,255,.6)"/><rect x="29" y="56" width="8" height="42" rx="4" fill="rgba(255,255,255,.14)"/><rect x="22" y="38" width="76" height="5" rx="2.5" fill="rgba(255,255,255,.25)"/></g></svg>',
+heart:'<svg viewBox="0 0 120 120"><defs><radialGradient id="heG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF7B96"/><stop offset="1" stop-color="#D5223F"/></radialGradient></defs><g class="anim-heart"><ellipse cx="60" cy="102" rx="30" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M60 96 C32 76 16 58 16 40 C16 26 27 17 39 17 C49 17 56 23 60 31 C64 23 71 17 81 17 C93 17 104 26 104 40 C104 58 88 76 60 96 Z" fill="url(#heG)"/><ellipse cx="41" cy="37" rx="11" ry="16" fill="rgba(255,255,255,.4)" transform="rotate(-22 41 37)"/><circle cx="52" cy="50" r="2" fill="rgba(255,255,255,.5)"/></g></svg>',
+gift:'<svg viewBox="0 0 120 120"><defs><linearGradient id="gbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8DEF"/><stop offset="1" stop-color="#2E56C4"/></linearGradient><linearGradient id="gbL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA0FF"/><stop offset="1" stop-color="#3E6BE0"/></linearGradient><linearGradient id="gbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE18A"/><stop offset="1" stop-color="#E8A10C"/></linearGradient></defs><g class="anim-gift"><ellipse cx="60" cy="106" rx="30" ry="4.5" fill="rgba(0,0,0,.3)"/><rect x="28" y="50" width="64" height="48" rx="6" fill="url(#gbB)"/><rect x="24" y="38" width="72" height="16" rx="5" fill="url(#gbL)"/><rect x="52" y="38" width="16" height="60" fill="url(#gbR)"/><ellipse cx="47" cy="34" rx="14" ry="9" fill="url(#gbR)" transform="rotate(-18 47 34)"/><ellipse cx="73" cy="34" rx="14" ry="9" fill="url(#gbR)" transform="rotate(18 73 34)"/><circle cx="60" cy="38" r="6" fill="#C98806"/><path d="M52 38 q-8 10 -12 20" stroke="#C98806" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M68 38 q8 10 12 20" stroke="#C98806" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="28" y="50" width="10" height="48" rx="6" fill="rgba(255,255,255,.12)"/><rect x="24" y="38" width="72" height="5" rx="2.5" fill="rgba(255,255,255,.25)"/></g></svg>',
 rocket:'<svg viewBox="0 0 120 120"><defs><linearGradient id="rkB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EAF3FF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D9F2"/></linearGradient><linearGradient id="rkF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD34D"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs><g class="anim-rocket"><ellipse cx="60" cy="112" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><g class="rk-flame"><ellipse cx="60" cy="99" rx="9" ry="14" fill="url(#rkF)"/><ellipse cx="60" cy="103" rx="5" ry="8" fill="#FFF3B0"/></g><path d="M36 62 C36 40 46 20 60 12 C74 20 84 40 84 62 L84 88 L36 88 Z" fill="url(#rkB)"/><path d="M44 30 C48 20 54 14 60 12 C66 14 72 20 76 30 L44 30 Z" fill="#E84B5A"/><circle cx="60" cy="48" r="10" fill="#7FB4FF" stroke="#3E6BE0" stroke-width="4"/><circle cx="57" cy="45" r="3" fill="rgba(255,255,255,.7)"/><path d="M36 66 L20 92 L38 86 Z" fill="#E84B5A"/><path d="M84 66 L100 92 L82 86 Z" fill="#E84B5A"/><rect x="36" y="84" width="48" height="6" rx="3" fill="#C9D9F2"/><rect x="42" y="36" width="6" height="38" rx="3" fill="rgba(255,255,255,.5)"/></g></svg>',
-bouquet:'<svg viewBox="0 0 120 120"><defs><radialGradient id="tpP" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FF9EC4"/><stop offset="1" stop-color="#E0447E"/></radialGradient><radialGradient id="tpY" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFEEA0"/><stop offset="1" stop-color="#E8B420"/></radialGradient><radialGradient id="tpR" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FF8E8E"/><stop offset="1" stop-color="#D62E3E"/></radialGradient><linearGradient id="tpL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD66E"/><stop offset="1" stop-color="#3E9440"/></linearGradient></defs><g class="anim-bouquet"><ellipse cx="60" cy="108" rx="26" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M57 104 Q55 72 45 46" stroke="#3E9440" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 104 Q60 70 60 38" stroke="#4AA84E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M63 104 Q66 72 76 46" stroke="#3E9440" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="78" rx="7" ry="16" fill="url(#tpL)" transform="rotate(26 44 78)"/><ellipse cx="77" cy="78" rx="7" ry="16" fill="url(#tpL)" transform="rotate(-26 77 78)"/><g transform="translate(44 40) rotate(-14)"><path d="M-10 4 Q-12 -10 -5 -14 Q-2 -7 0 -7 Q2 -7 5 -14 Q12 -10 10 4 Q0 12 -10 4 Z" fill="url(#tpP)"/><ellipse cx="-3" cy="-3" rx="2.5" ry="4" fill="rgba(255,255,255,.3)" transform="rotate(-18)"/></g><g transform="translate(60 32)"><path d="M-10 4 Q-12 -10 -5 -14 Q-2 -7 0 -7 Q2 -7 5 -14 Q12 -10 10 4 Q0 12 -10 4 Z" fill="url(#tpY)"/><ellipse cx="-3" cy="-3" rx="2.5" ry="4" fill="rgba(255,255,255,.35)" transform="rotate(-18)"/></g><g transform="translate(77 41) rotate(14)"><path d="M-10 4 Q-12 -10 -5 -14 Q-2 -7 0 -7 Q2 -7 5 -14 Q12 -10 10 4 Q0 12 -10 4 Z" fill="url(#tpP)"/></g><g transform="translate(51 52) rotate(-6)"><path d="M-8 3 Q-9.5 -7 -4 -10.5 Q-1.5 -5.5 0 -5.5 Q1.5 -5.5 4 -10.5 Q9.5 -7 8 3 Q0 9 -8 3 Z" fill="url(#tpR)"/></g><g transform="translate(70 53) rotate(6)"><path d="M-8 3 Q-9.5 -7 -4 -10.5 Q-1.5 -5.5 0 -5.5 Q1.5 -5.5 4 -10.5 Q9.5 -7 8 3 Q0 9 -8 3 Z" fill="url(#tpY)"/></g></g></svg>',
+bouquet:'<svg viewBox="0 0 120 120"><defs><radialGradient id="bqP" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFB3C6"/><stop offset="1" stop-color="#F0527E"/></radialGradient><radialGradient id="bqY" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFEEB0"/><stop offset="1" stop-color="#F0B429"/></radialGradient><radialGradient id="bqV" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#D9B8FF"/><stop offset="1" stop-color="#9B5DE5"/></radialGradient></defs><g class="anim-bouquet"><ellipse cx="60" cy="112" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><path d="M40 60 L80 60 L70 106 L50 106 Z" fill="#BFD8FF" stroke="#9BBCE8" stroke-width="2"/><path d="M46 66 L74 66 L68 100 L52 100 Z" fill="#DCEBFF" opacity=".55"/><path d="M52 58 C50 44 50 34 52 26" stroke="#4E8C3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M60 58 C60 42 60 32 60 22" stroke="#4E8C3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M68 58 C70 44 70 34 68 26" stroke="#4E8C3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M66 70 q10 -2 16 4 q-9 4 -16 -2 Z" fill="#5EA344"/><path d="M54 72 q-10 -1 -15 6 q9 3 15 -3 Z" fill="#5EA344"/><circle cx="49" cy="23" r="4" fill="url(#bqP)"/><circle cx="55" cy="27" r="4" fill="url(#bqP)"/><circle cx="52" cy="30" r="4" fill="url(#bqP)"/><circle cx="52" cy="25" r="8.5" fill="url(#bqP)"/><circle cx="52" cy="25" r="3.6" fill="#FFE18A"/><circle cx="57" cy="13" r="4" fill="url(#bqY)"/><circle cx="63" cy="17" r="4" fill="url(#bqY)"/><circle cx="60" cy="20" r="8.5" fill="url(#bqY)"/><circle cx="60" cy="20" r="3.6" fill="#E8890C"/><circle cx="65" cy="23" r="4" fill="url(#bqV)"/><circle cx="71" cy="27" r="4" fill="url(#bqV)"/><circle cx="68" cy="30" r="4" fill="url(#bqV)"/><circle cx="68" cy="25" r="8.5" fill="url(#bqV)"/><circle cx="68" cy="25" r="3.6" fill="#FFE18A"/><rect x="49" y="92" width="22" height="7" rx="3.5" fill="#FF7BA9"/></g></svg>',
 ring:'<svg viewBox="0 0 120 120"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE18A"/><stop offset=".5" stop-color="#E8A10C"/><stop offset="1" stop-color="#B87E08"/></linearGradient><linearGradient id="rgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8FBFF"/><stop offset="1" stop-color="#7FD4F2"/></linearGradient></defs><g class="anim-ring"><ellipse cx="60" cy="104" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><ellipse cx="60" cy="70" rx="26" ry="21" fill="none" stroke="url(#rgG)" stroke-width="11"/><ellipse cx="60" cy="70" rx="26" ry="21" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-dasharray="42 200"/><circle cx="60" cy="36" r="13" fill="url(#rgD)" stroke="#57C2E8" stroke-width="1.5"/><path d="M60 25 L70 36 L60 47 L50 36 Z" fill="none" stroke="#57C2E8" stroke-width="1.4" opacity=".8"/><path d="M50 36 H70 M60 25 V47" stroke="#57C2E8" stroke-width="1.1" opacity=".6"/><circle cx="60" cy="36" r="15" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/></g></svg>',
 cup:'<svg viewBox="0 0 120 120"><defs><linearGradient id="cpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEA9E"/><stop offset=".55" stop-color="#F2B33D"/><stop offset="1" stop-color="#C77F08"/></linearGradient></defs><g class="anim-cup"><ellipse cx="60" cy="106" rx="28" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M52 66 h16 v10 q0 6 -8 6 q-8 0 -8 -6 Z" fill="url(#cpG)"/><path d="M28 24 H92 V36 C92 54 82 66 60 70 C38 66 28 54 28 36 Z" fill="url(#cpG)"/><ellipse cx="60" cy="24" rx="32" ry="7" fill="#FFEA9E"/><ellipse cx="60" cy="24" rx="26" ry="4.5" fill="#B87E08"/><path d="M28 34 C14 36 12 52 26 58 C32 60.5 38 60 42 58" fill="none" stroke="url(#cpG)" stroke-width="6"/><path d="M92 34 C106 36 108 52 94 58 C88 60.5 82 60 78 58" fill="none" stroke="url(#cpG)" stroke-width="6"/><rect x="53" y="78" width="14" height="12" fill="url(#cpG)"/><path d="M42 90 H78 L82 102 H38 Z" fill="url(#cpG)"/><path d="M60 36 l4.5 9 10 1.2 -7.4 6.8 2 9.9 -9.1 -5 -9.1 5 2 -9.9 -7.4 -6.8 10 -1.2 Z" fill="#FFF7D6" opacity=".95"/><rect x="35" y="31" width="7" height="24" rx="3.5" fill="rgba(255,255,255,.35)"/></g></svg>',
 icecream:'<svg viewBox="0 0 120 120"><defs><linearGradient id="icP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB0CE"/><stop offset="1" stop-color="#F0559B"/></linearGradient><linearGradient id="icC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#FFEFC9"/></linearGradient><linearGradient id="icM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8F2DC"/><stop offset="1" stop-color="#6FD9B4"/></linearGradient><linearGradient id="icS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B27A"/><stop offset="1" stop-color="#B97B41"/></linearGradient><linearGradient id="icH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><clipPath id="icClip"><rect x="36" y="14" width="48" height="76" rx="22"/></clipPath></defs><g class="anim-nft"><ellipse cx="60" cy="113" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><rect x="52" y="84" width="16" height="28" rx="7" fill="url(#icS)"/><path d="M56 92 v16 M61 94 v12" stroke="#9C6430" stroke-width="1.3" opacity=".5"/><g clip-path="url(#icClip)"><rect x="36" y="14" width="48" height="76" fill="url(#icC)"/><path d="M36 64 Q44 56 52 63 Q60 71 68 63 Q76 56 84 64 L84 90 L36 90 Z" fill="url(#icM)"/><path d="M36 34 Q42 43 50 36 Q58 28 66 35 Q74 42 84 34 L84 14 L36 14 Z" fill="url(#icP)"/><circle cx="49" cy="41" r="4.2" fill="#F0559B"/><circle cx="61" cy="39" r="3.4" fill="#F0559B"/><circle cx="72" cy="40" r="3.8" fill="#F0559B"/><g class="ic-spr"><rect x="44" y="22" width="6" height="2.4" rx="1.2" fill="#FFFFFF" transform="rotate(24 47 23)"/><rect x="55" y="18" width="6" height="2.4" rx="1.2" fill="#57C2E8" transform="rotate(-18 58 19)"/><rect x="66" y="21" width="6" height="2.4" rx="1.2" fill="#FFD34D" transform="rotate(32 69 22)"/><rect x="73" y="27" width="6" height="2.4" rx="1.2" fill="#8FE3C0" transform="rotate(-30 76 28)"/><rect x="41" y="29" width="6" height="2.4" rx="1.2" fill="#FFD34D" transform="rotate(-40 44 30)"/><rect x="60" y="27" width="6" height="2.4" rx="1.2" fill="#FFFFFF" transform="rotate(12 63 28)"/></g><path d="M42 14 L56 14 L46 90 L32 90 Z" fill="url(#icH)" class="ic-holo"/><rect x="41" y="20" width="9" height="60" rx="5" fill="rgba(255,255,255,.3)"/></g><rect x="36" y="14" width="48" height="76" rx="22" fill="none" stroke="#D9578C" stroke-width="2" opacity=".55"/></g></svg>',
-cola:'<svg viewBox="0 0 120 120" class="anim-nft"><defs><linearGradient id="coB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A01111"/><stop offset=".2" stop-color="#DC2A22"/><stop offset=".48" stop-color="#F4493C"/><stop offset=".75" stop-color="#D82720"/><stop offset="1" stop-color="#8C0E0E"/></linearGradient><linearGradient id="coL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".45" stop-color="#C7CED6"/><stop offset="1" stop-color="#8F99A4"/></linearGradient><linearGradient id="coD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BAC3CC"/><stop offset="1" stop-color="#79828C"/></linearGradient><linearGradient id="coH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><ellipse cx="60" cy="112" rx="30" ry="4.5" fill="rgba(0,0,0,.15)"/><ellipse cx="60" cy="99.5" rx="30" ry="6.8" fill="url(#coL)" stroke="#6A737E" stroke-width="1"/><ellipse cx="60" cy="99.5" rx="27.5" ry="5.6" fill="url(#coD)"/><path d="M30.5,25 C28,52 28,80 30.5,99.5 A29.5,6 0 0 0 89.5,99.5 C92,80 92,52 89.5,25 Z" fill="url(#coB)"/><path d="M78.5,27 C82,52 82,78 79.5,99 L86.5,98.5 C89.2,78 89,52 86.5,27 Z" fill="#5A0606" opacity=".26"/><path d="M37,28.5 C34.8,52 34.8,78 37.5,98.5 L43.5,98.5 C41,78 41,52 42.8,28.5 Z" fill="url(#coH)" opacity=".55"/><path d="M48,28.5 C46.8,52 46.8,78 48.5,98.5 L51,98.5 C49.4,78 49.4,52 50.4,28.5 Z" fill="url(#coH)" opacity=".3"/><ellipse cx="60" cy="30.5" rx="28" ry="3" fill="rgba(0,0,0,.14)"/><text x="60" y="69" text-anchor="middle" transform="rotate(-5 60 66)" font-size="30" font-style="italic" fill="#FFFFFF" stroke="#8C0E0E" stroke-width="1.1" paint-order="stroke" font-family="\'Brush Script MT\',\'Segoe Script\',\'Comic Sans MS\',cursive">Cola</text><ellipse cx="60" cy="25" rx="30" ry="7.2" fill="url(#coL)" stroke="#6A737E" stroke-width="1"/><ellipse cx="60" cy="25.4" rx="25.5" ry="5.7" fill="url(#coD)"/><ellipse cx="66" cy="24.6" rx="7.5" ry="3.2" fill="#E9EDF1" stroke="#59626C" stroke-width=".8"/><ellipse cx="66" cy="24.6" rx="4.5" ry="1.8" fill="#AEB6BE"/><ellipse cx="60.5" cy="24.2" rx="2.6" ry="2" fill="#DDE3E8" stroke="#59626C" stroke-width=".7"/><path d="M36.5,21.5 Q60,16.5 83.5,21.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M35,101.5 Q60,107 85,101.5" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".5" stroke-linecap="round"/></svg>'
+cola:'<svg viewBox="0 0 120 120" class="anim-nft"><defs><linearGradient id="coB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A01111"/><stop offset=".2" stop-color="#DC2A22"/><stop offset=".48" stop-color="#F4493C"/><stop offset=".75" stop-color="#D82720"/><stop offset="1" stop-color="#8C0E0E"/></linearGradient><linearGradient id="coL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".45" stop-color="#C7CED6"/><stop offset="1" stop-color="#8F99A4"/></linearGradient><linearGradient id="coD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BAC3CC"/><stop offset="1" stop-color="#79828C"/></linearGradient><linearGradient id="coH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><ellipse cx="60" cy="112" rx="30" ry="4.5" fill="rgba(0,0,0,.15)"/><ellipse cx="60" cy="99.5" rx="30" ry="6.8" fill="url(#coL)" stroke="#6A737E" stroke-width="1"/><ellipse cx="60" cy="99.5" rx="27.5" ry="5.6" fill="url(#coD)"/><path d="M30.5,25 C28,52 28,80 30.5,99.5 A29.5,6 0 0 0 89.5,99.5 C92,80 92,52 89.5,25 Z" fill="url(#coB)"/><path d="M78.5,27 C82,52 82,78 79.5,99 L86.5,98.5 C89.2,78 89,52 86.5,27 Z" fill="#5A0606" opacity=".26"/><path d="M37,28.5 C34.8,52 34.8,78 37.5,98.5 L43.5,98.5 C41,78 41,52 42.8,28.5 Z" fill="url(#coH)" opacity=".55"/><path d="M48,28.5 C46.8,52 46.8,78 48.5,98.5 L51,98.5 C49.4,78 49.4,52 50.4,28.5 Z" fill="url(#coH)" opacity=".3"/><ellipse cx="60" cy="30.5" rx="28" ry="3" fill="rgba(0,0,0,.14)"/><text x="60" y="69" text-anchor="middle" transform="rotate(-5 60 66)" font-size="30" font-style="italic" fill="#FFFFFF" stroke="#8C0E0E" stroke-width="1.1" paint-order="stroke" font-family="\'Brush Script MT\',\'Segoe Script\',\'Comic Sans MS\',cursive">Cola</text><ellipse cx="60" cy="25" rx="30" ry="7.2" fill="url(#coL)" stroke="#6A737E" stroke-width="1"/><ellipse cx="60" cy="25.4" rx="25.5" ry="5.7" fill="url(#coD)"/><ellipse cx="66" cy="24.6" rx="7.5" ry="3.2" fill="#E9EDF1" stroke="#59626C" stroke-width=".8"/><ellipse cx="66" cy="24.6" rx="4.5" ry="1.8" fill="#AEB6BE"/><ellipse cx="60.5" cy="24.2" rx="2.6" ry="2" fill="#DDE3E8" stroke="#59626C" stroke-width=".7"/><path d="M36.5,21.5 Q60,16.5 83.5,21.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M35,101.5 Q60,107 85,101.5" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".5" stroke-linecap="round"/></svg>',
+monster:'<svg viewBox="0 0 120 120">'+
+'<defs>'+
+'<linearGradient id="mGr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0c"/><stop offset=".28" stop-color="#333"/><stop offset=".5" stop-color="#454545"/><stop offset=".74" stop-color="#262626"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>'+
+'<linearGradient id="mLid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c7c7c"/><stop offset=".5" stop-color="#e2e2e2"/><stop offset="1" stop-color="#6f6f6f"/></linearGradient>'+
+'<clipPath id="mCl"><path d="M39 30 C39 24 46 20 60 20 C74 20 81 24 81 30 L81 99 Q81 106 74 106 L46 106 Q39 106 39 99 Z"/></clipPath>'+
+'</defs>'+
+'<ellipse cx="60" cy="107" rx="27" ry="4.5" fill="rgba(0,0,0,.35)"/>'+
+'<path class="mcan" d="M39 30 C39 24 46 20 60 20 C74 20 81 24 81 30 L81 99 Q81 106 74 106 L46 106 Q39 106 39 99 Z" fill="url(#mGr)"/>'+
+'<g class="mflag" clip-path="url(#mCl)">'+
+'<rect x="39" y="20" width="42" height="90" fill="#fff"/><rect x="39" y="20" width="42" height="10" fill="#B22234"/><rect x="39" y="40" width="42" height="10" fill="#B22234"/><rect x="39" y="60" width="42" height="10" fill="#B22234"/><rect x="39" y="80" width="42" height="10" fill="#B22234"/><rect x="39" y="100" width="42" height="10" fill="#B22234"/>'+
+'<rect x="39" y="20" width="21" height="32" fill="#1D2B6B"/>'+
+'<g fill="#fff"><circle cx="44" cy="26" r="1.3"/><circle cx="51" cy="26" r="1.3"/><circle cx="58" cy="26" r="1.3"/><circle cx="47.5" cy="33" r="1.3"/><circle cx="54.5" cy="33" r="1.3"/><circle cx="44" cy="40" r="1.3"/><circle cx="51" cy="40" r="1.3"/><circle cx="58" cy="40" r="1.3"/><circle cx="47.5" cy="47" r="1.3"/><circle cx="54.5" cy="47" r="1.3"/></g>'+
+'</g>'+
+'<path class="mlogo" d="M48 42 L53 42 L56 59 L60 41 L64 59 L67 42 L72 42 L67 76 L62 76 L60 63 L58 76 L47 76 Z" fill="#8CC63F"/>'+
+'<text x="60" y="88" font-size="7" font-weight="bold" fill="#8CC63F" text-anchor="middle" font-family="Arial, sans-serif">MONSTER</text>'+
+'<rect x="43" y="28" width="5" height="74" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="72" y="28" width="4" height="74" rx="2" fill="rgba(0,0,0,.25)"/>'+
+'<ellipse cx="60" cy="22" rx="21" ry="6.5" fill="url(#mLid)"/><ellipse cx="60" cy="21.5" rx="14" ry="3.8" fill="#9b9b9b"/>'+
+'</svg>'
 };
 
 /* ================= ЛИМИТИРОВАННЫЕ ПОДАРКИ: модели, фоны, крафт ================= */
@@ -407,58 +457,6 @@ const LIM_MODELS={
  angel:{name:'Ангел',w:4,badge:'👼'},
  demon:{name:'Демон',w:3,badge:'😈'}
 };
-/* ===== MONSTER ENERGY: банка, вкусы-модели, самая редкая американская ===== */
-function mstar(cx,cy,r){var p='';for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=(i%2?r*0.45:r);p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return '<path d="'+p+'Z" fill="#FFFFFF"/>';}
-function monsterCan(o){
- var b1=o.b1,b2=o.b2,hi=o.hi||b1,claw=o.claw,txt=o.txt||'#FFFFFF',id=o.id||'mx';
- var s='<svg viewBox="0 0 120 120"><defs><linearGradient id="mc'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+b2+'"/><stop offset=".16" stop-color="'+b1+'"/><stop offset=".42" stop-color="'+hi+'"/><stop offset=".62" stop-color="'+b1+'"/><stop offset="1" stop-color="'+b2+'"/></linearGradient><linearGradient id="ml'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F6"/><stop offset="1" stop-color="#A8B0B8"/></linearGradient></defs>';
- s+='<g class="anim-nft"><ellipse cx="60" cy="108" rx="24" ry="4.5" fill="rgba(0,0,0,.3)"/>';
- s+='<rect x="39" y="26" width="42" height="74" rx="6" fill="url(#mc'+id+')"/>';
- if(o.flag){
-  s+='<g><rect x="39" y="26" width="42" height="17" fill="#2B4AA0"/>';
-  var sp=[[46,32],[54,36],[60,31],[66,36],[74,32],[50,39.5],[60,39.5],[70,39.5]];
-  for(var i=0;i<sp.length;i++)s+=mstar(sp[i][0],sp[i][1],2.1);
-  s+='<rect x="39" y="43" width="42" height="7" fill="#C8342B"/><rect x="39" y="50" width="42" height="7" fill="#EEF1F4"/><rect x="39" y="57" width="42" height="7" fill="#C8342B"/><rect x="39" y="64" width="42" height="7" fill="#EEF1F4"/><rect x="39" y="71" width="42" height="7" fill="#C8342B"/><rect x="39" y="78" width="42" height="22" fill="#2B4AA0"/></g>';
- }
- s+='<ellipse cx="60" cy="27" rx="21" ry="5" fill="url(#ml'+id+')"/><ellipse cx="60" cy="27" rx="14.5" ry="3.1" fill="#8E979F"/><rect x="55.5" y="23.6" width="9" height="2.6" rx="1.3" fill="#DDE3E8"/>';
- s+='<rect x="44.5" y="29" width="5" height="69" rx="2.5" fill="#FFFFFF" opacity=".26"/><rect x="52.5" y="29" width="2" height="69" fill="#FFFFFF" opacity=".13"/><rect x="71" y="29" width="8.5" height="69" rx="4" fill="rgba(0,0,0,.22)"/>';
- s+='<path d="M39 96 q21 7 42 0 v2 q0 4 -6 4 h-30 q-6 0 -6 -4 Z" fill="rgba(0,0,0,.3)"/>';
- s+='<path d="M48 41 Q45.5 59 43 77 L48.6 77 Q50.8 59 51.5 43.5 Q50 41 48 41 Z" fill="'+claw+'"/>';
- s+='<path d="M58.2 37.5 Q57.4 57 57 77 L62.4 77 Q62.2 57 62.6 39 Q60.5 37 58.2 37.5 Z" fill="'+claw+'"/>';
- s+='<path d="M72 41 Q74.5 59 77 77 L71.4 77 Q69.2 59 68.5 43.5 Q70 41 72 41 Z" fill="'+claw+'"/>';
- s+='<text x="60" y="88" text-anchor="middle" font-size="6.2" font-weight="800" font-family="Arial,Helvetica,sans-serif" letter-spacing="1" fill="'+txt+'">MONSTER</text>';
- if(o.label)s+='<text x="60" y="94.5" text-anchor="middle" font-size="4.2" font-weight="700" font-family="Arial,Helvetica,sans-serif" letter-spacing=".3" fill="'+(o.bt||'#FFFFFF')+'">'+o.label+'</text>';
- s+='</g></svg>';
- return s;
-}
-const GIFT_MODELS={monster:{
- mango:{name:'Juiced Mango Loco',w:10,badge:'🥭'},
- ultra:{name:'Zero Sugar Ultra',w:10,badge:'⚪'},
- ultrablue:{name:'Ultra Blue',w:9,badge:'🔵'},
- paradise:{name:'Ultra Paradise',w:9,badge:'🍏'},
- ripper:{name:'Juiced Ripper',w:8,badge:'🍋'},
- rehab:{name:'Rehab',w:8,badge:'🍵'},
- mixxd:{name:'Punch Mixxd',w:7,badge:'🍇'},
- pacific:{name:'Punch Pacific',w:7,badge:'🍑'},
- pipeline:{name:'Punch Pipeline',w:6,badge:'🍉'},
- flag:{name:'Ultra Red White & Blue Razz',w:2,badge:'⭐'}
-}};
-const GIFT_MODEL_SVG={monster:{
- mango:monsterCan({id:'mg',b1:'#3E8FC4',b2:'#1E5E93',hi:'#7FC0E8',claw:'#8CC63E',txt:'#FFFFFF',label:'MANGO LOCO'}),
- ultra:monsterCan({id:'uz',b1:'#F2F3F5',b2:'#AFB6BD',hi:'#FFFFFF',claw:'#C4CACF',txt:'#4A5058',label:'ULTRA ZERO',bt:'#4A5058'}),
- ultrablue:monsterCan({id:'ub',b1:'#8FD0F2',b2:'#3E86C4',hi:'#C8EAF8',claw:'#FFFFFF',txt:'#FFFFFF',label:'ZERO SUGAR'}),
- paradise:monsterCan({id:'up',b1:'#4FC9A8',b2:'#1F8F6E',hi:'#8FE8CC',claw:'#FFFFFF',txt:'#FFFFFF',label:'ULTRA PARADISE'}),
- ripper:monsterCan({id:'rp',b1:'#F7D34A',b2:'#DFA81C',hi:'#FCEA9A',claw:'#8CC63E',txt:'#4A3A08',label:'JUICED RIPPER',bt:'#4A3A08'}),
- rehab:monsterCan({id:'rh',b1:'#D96A2E',b2:'#8F3A12',hi:'#F5A45C',claw:'#F7C94B',txt:'#FFF3D9',label:'REHAB'}),
- mixxd:monsterCan({id:'mx',b1:'#C24A9E',b2:'#7A2068',hi:'#E88BC4',claw:'#8CC63E',txt:'#FFFFFF',label:'PUNCH MIXXD'}),
- pacific:monsterCan({id:'pc',b1:'#EFD9B4',b2:'#C4A374',hi:'#FFF3DC',claw:'#8CC63E',txt:'#5A4630',label:'PUNCH PACIFIC',bt:'#5A4630'}),
- pipeline:monsterCan({id:'pp',b1:'#F07898',b2:'#D64470',hi:'#FFB0C8',claw:'#8CC63E',txt:'#FFFFFF',label:'PUNCH PIPELINE'}),
- flag:monsterCan({id:'fl',b1:'#EEF1F4',b2:'#C8CDD3',hi:'#FFFFFF',claw:'#FFFFFF',txt:'#FFFFFF',label:'BLUE RAZZ',flag:true})
-}};
-GIFT_SVG.monster=monsterCan({id:'bk',b1:'#3A3A3E',b2:'#101013',hi:'#5A5A62',claw:'#8CC63E',txt:'#FFFFFF'});
-function modelMap(gid){return GIFT_MODELS[gid]||LIM_MODELS}
-function modelName(gid,m){var mp=modelMap(gid);return mp[m]?mp[m].name:'базовая'}
-
 const LIM_BGS={
  plants:{name:'Растения',w:10,c:['#123524','#2E7D4F'],txt:'#eafff2'},
  fruits:{name:'Фрукты',w:8,c:['#FFD9A0','#FF8A65'],txt:'#4a2200'},
@@ -469,13 +467,24 @@ const LIM_BGS={
  lux:{name:'Люкс',w:5,c:['#3A2A55','#8A6CFF'],txt:'#f5f0ff'},
  pepe:{name:'Пепе',w:5,c:['#1E3320','#6BA84F'],txt:'#eaffe9'}
 };
+const MONSTER_MODELS={
+ mango:{name:'Juiced Mango Loco',w:10,badge:'🥭'},
+ zero:{name:'Zero Sugar Ultra',w:9,badge:'⚪'},
+ blue:{name:'Ultra Blue',w:8,badge:'🔵'},
+ paradise:{name:'Ultra Paradise',w:8,badge:'🍏'},
+ ripper:{name:'Juiced Ripper',w:7,badge:'🍋'},
+ rehab:{name:'Rehab',w:6,badge:'🍹'},
+ mixxd:{name:'Punch Mixxd',w:6,badge:'🍇'},
+ pacific:{name:'Punch Pacific',w:5,badge:'🍑'},
+ pipeline:{name:'Punch Pipeline',w:5,badge:'🍉'},
+ usrwb:{name:'Ultra Red White & Blue Razz',w:2,badge:'⭐'}
+};
+function modelsFor(gid){return gid==='monster'?MONSTER_MODELS:LIM_MODELS}
+
 function animGift(id,size,rec){
- const mp=rec?modelMap(id):LIM_MODELS;
- const mm=rec&&mp[rec.model]?rec.model:null;
- const md=mm?mp[mm]:null;
- const custom=mm&&GIFT_MODEL_SVG[id]&&GIFT_MODEL_SVG[id][mm];
- return '<div class="gw'+(mm&&!custom?' limm-'+mm:'')+'" style="width:'+size+'px;height:'+size+'px"><div class="gw3d">'+(custom?GIFT_MODEL_SVG[id][mm]:GIFT_SVG[id])+'</div>'+
- (mm&&md&&md.badge?'<i class="limbadge" style="font-size:'+Math.max(12,Math.round(size*.24))+'px">'+md.badge+'</i>':'')+
+ const mm=rec&&modelsFor(rec.gift)[rec.model]?rec.model:null;
+ return '<div class="gw'+(mm?' limm-'+mm:'')+'" style="width:'+size+'px;height:'+size+'px"><div class="gw3d">'+GIFT_SVG[id]+'</div>'+
+ (mm&&modelsFor(rec.gift)[mm].badge?'<i class="limbadge" style="font-size:'+Math.max(12,Math.round(size*.24))+'px">'+modelsFor(rec.gift)[mm].badge+'</i>':'')+
  '<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i><i class="sp s4">✦</i></div>';
 }
 function gstyle(rec,gid){
@@ -555,6 +564,33 @@ function payCreator(){
 function creatorBonus(){
  if(!me||me.nick!==CREATOR_NICK)return;
  me.stars+=1000;save();refreshAll();toast('+1000 звёзд 🌟');
+}
+const BUY_MAIL='Artemkaartemev2013@mail.ru';
+function openBuyStars(){
+ openModal(
+  '<button class="mclose" onclick="closeModal()">✕</button>'+
+  '<div class="mtitle"><i class="spi" style="width:22px;height:22px"></i> Запрос на покупку звёзд</div>'+
+  '<div style="text-align:center;font-size:13.5px;color:var(--mut);margin-bottom:10px">Заполните заявку — она уйдёт разработчику. После подтверждения звёзды начислят на ваш аккаунт.</div>'+
+  '<label>Ваша почта</label><input id="buyMail" type="email" placeholder="name@mail.com">'+
+  '<label>Номер телефона</label><input id="buyPhone" type="tel" placeholder="+7 ...">'+
+  '<label>Количество звёзд</label><input id="buyCount" type="number" min="1" placeholder="150">'+
+  '<div class="mbtns"><button class="mb1" onclick="sendBuyRequest()">Отправить заявку</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'+
+  '<div class="aerr" id="buyErr"></div>'
+ );
+}
+function sendBuyRequest(){
+ const mail=document.getElementById('buyMail').value.trim();
+ const phone=document.getElementById('buyPhone').value.trim();
+ const cnt=Math.floor(Number(document.getElementById('buyCount').value));
+ const err=document.getElementById('buyErr');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){err.textContent='Укажите корректную почту';return}
+ if(phone.replace(/\D/g,'').length<7){err.textContent='Укажите корректный номер телефона';return}
+ if(!(cnt>=1)||cnt>100000){err.textContent='Количество звёзд: от 1 до 100000';return}
+ const body='Ник: '+(me?me.nick:'—')+'\nПочта: '+mail+'\nТелефон: '+phone+'\nКоличество звёзд: '+cnt+'\nСайт: StarGift';
+ const url='mailto:'+BUY_MAIL+'?subject='+encodeURIComponent('Запрос на покупку звёзд — StarGift')+'&body='+encodeURIComponent(body);
+ window.location.href=url;
+ closeModal();
+ toast('Заявка сформирована — отправьте письмо из почтового приложения 📩');
 }
 function removeMarket(id){if(state.market[id]){state.marketGone[id]=Date.now();delete state.market[id];}}
 function nextLimNum(gid){
@@ -665,7 +701,7 @@ function pushMsg(k,m){if(!m.id)m.id='m'+Date.now().toString(36)+Math.random().to
 function renderMe(){
  const h=document.getElementById('meHead');
  h.innerHTML=avatarEl(me,'mid')+
-  '<div class="mname"><div class="mnick" style="cursor:pointer" onclick="openProfile(\''+me.nick+'\')">'+esc(me.nick)+'</div><div class="mstars">⭐ '+me.stars+' звёзд</div></div>'+
+  '<div class="mname"><div class="mnick" style="cursor:pointer" onclick="openProfile(\''+me.nick+'\')">'+esc(me.nick)+'</div><div class="mstars"><i class="sti"></i> '+me.stars+' звёзд <button class="buyst" title="Купить звёзды" onclick="openBuyStars()"><i class="spi"></i></button></div></div>'+
   '<div class="accwrap"><button class="icbtn" title="Меню аккаунта" onclick="toggleAccMenu(event)">⋮</button>'+
   '<div id="accMenu" class="accmenu hidden">'+
    '<div class="ami" onclick="closeAccMenu();openProfile(\''+me.nick+'\')">👤 Мой профиль</div>'+
@@ -736,7 +772,7 @@ function msgEl(m){
  let head='';
  if(!own) head='<div class="gtop"><span class="gfrom" style="cursor:pointer" onclick="openProfile(\''+m.from+'\')">от @'+esc(m.from)+'</span></div>';
  const cap=m.caption?'<div class="gc-cap">'+esc(m.caption)+'</div>':'';
- const note=m.exch?'<div class="gc-note">✅ Обменян на звёзды'+(m.exNote?' (+'+m.exNote+' ⭐)':'')+'</div>':'';
+ const note=m.exch?'<div class="gc-note">✅ Обменян на звёзды'+(m.exNote?' (+'+m.exNote+' <i class="sti"></i>)':'')+'</div>':'';
  const canEdit=own&&!m.exch;
  const canEx=m.to===me.nick&&!m.exch;
  let btns='';
@@ -745,14 +781,14 @@ function msgEl(m){
  return '<div class="mrow '+(own?'own':'')+'"><div class="gcard'+(m.exch?' dim':'')+'" '+gstyle(m,m.gift)+'>'+
   head+'<div style="margin:4px 0">'+animGift(m.gift,92,m)+'</div>'+
   '<div class="gc-name" '+(gtxt(m)?'style="'+gtxt(m)+'"':'')+'>'+g.name+' '+giftBadges(m)+'</div>'+
-  '<div class="gc-price" '+(gtxt(m)?'style="'+gtxt(m)+'"':'')+'>'+g.price+' ⭐</div>'+cap+note+
+  '<div class="gc-price" '+(gtxt(m)?'style="'+gtxt(m)+'"':'')+'>'+g.price+' <i class="sti"></i></div>'+cap+note+
   (btns?'<div class="gc-btns">'+btns+'</div>':'')+'</div></div>';
 }
 
 function renderChat(){
  const main=document.getElementById('main');
  if(!view){
-  main.innerHTML='<div id="welcome"><div class="big">🌟</div><div style="font-size:18px;font-weight:700;color:#eef3f8">StarGift</div><div>Выберите чат слева или откройте бот «Подарки» 🎁</div></div>';
+  main.innerHTML='<div id="welcome"><div class="big">🌟</div><div style="font-size:18px;font-weight:700;color:#eef3f8">StarGift</div><div>Выберите чат слева или откройте бот «Подарки» <i class="gii"></i></div></div>';
   return;
  }
  if(view.type==='profile'){renderProfile();return}
@@ -772,22 +808,22 @@ function renderChat(){
    '<span onclick="openProfile(\''+otherNick+'\')" style="cursor:pointer;display:flex;gap:10px;align-items:center;flex:1;min-width:0">'+
    avatarEl(other,'mid')+'<div class="hname"><div class="hnick">'+esc(otherNick)+'</div><div class="hsub">'+(isBlocked(me.nick,otherNick)||isBlocked(otherNick,me.nick)?'🚫 заблокирован':'онлайн')+'</div></div></span>'+
    '<button class="icbtn" title="Профиль" onclick="openProfile(\''+otherNick+'\')">👤</button>'+
-   '<button class="icbtn" title="Подарить" onclick="openGiftSend(null,\''+otherNick+'\')">🎁</button>';
+   '<button class="icbtn" title="Подарить" onclick="openGiftSend(null,\''+otherNick+'\')"><i class="gii"></i></button>';
  }
  let body='';
  if(isBot){
-  body='<div class="mrow sys"><div class="syscard">Привет! Я бот Подарки 🎁 Выбери подарок ниже — отправь себе или другу. Подарки можно обменять обратно на звёзды (комиссия 10%)</div></div>';
+  body='<div class="mrow sys"><div class="syscard">Привет! Я бот Подарки <i class="gii"></i> Выбери подарок ниже — отправь себе или другу. Подарки можно обменять обратно на звёзды (комиссия 10%)</div></div>';
  }else if(!msgs.length){
   body='<div class="mrow sys"><div class="syscard">Сообщений пока нет — напишите первым! 👋</div></div>';
  }
  body+=msgs.map(msgEl).join('');
  let footer;
  if(isBot){
-  footer='<div id="botPanel"><div class="bpt"><span>Каталог подарков</span><span>Баланс: <b>⭐ '+me.stars+'</b></span></div><div class="catalog">'+
+  footer='<div id="botPanel"><div class="bpt"><span>Каталог подарков</span><span>Баланс: <b><i class="sti"></i> '+me.stars+'</b></span></div><div class="catalog">'+
    GIFT_ORDER.map(gid=>{
     const g=GIFTS[gid];
     return '<div class="ctile" onclick="openGiftSend(\''+gid+'\')">'+animGift(gid,52)+
-     '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div><div class="ctp">'+g.price+' ⭐</div></div>';
+     '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+'</div><div class="ctp">'+g.price+' <i class="sti"></i></div></div>';
    }).join('')+'</div></div>';
  }else{
   footer='<div id="inputRow"><button class="icbtn" title="Предложить сделку" onclick="openOffer()">🤝</button><input id="msgInput" placeholder="Сообщение…" onkeydown="if(event.key===\'Enter\')sendTextMsg()"><button class="icbtn" onclick="sendTextMsg()">➤</button></div>';
@@ -807,7 +843,7 @@ function openChatMenu(e,k){
  let html='<button class="mclose" onclick="closeModal()">✕</button><div class="mtitle">💬 '+esc(isBot?'Бот':other)+'</div>';
  if(!isBot)html+='<div class="mbtns"><button class="mb3" onclick="pinChat(\''+k+'\')">'+(pinned?'📍 Открепить':'📌 Закрепить')+'</button></div>';
  html+='<div class="mbtns"><button class="mb3" onclick="clearChat(\''+k+'\')">🧹 Очистить</button></div>'+
-  '<div class="mbtns"><button class="mb3" onclick="delChat(\''+k+'\')">🗑 Удалить</button></div>';
+  '<div class="mbtns"><button class="mb3" onclick="delChat(\''+k+'\')"><i class="tri"></i> Удалить</button></div>';
  if(!isBot)html+='<div class="mbtns"><button class="mb3" onclick="toggleBlock(\''+other+'\')">🚫 '+(isBlocked(me.nick,other)?'Разблокировать':'Заблокировать')+'</button></div>';
  openModal(html);
 }
@@ -835,7 +871,7 @@ function offerMsgEl(m){
  const incoming=!own&&m.to===me.nick&&m.status==='wait';
  let btns='';
  if(incoming){
-  btns='<div class="gc-btns"><button onclick="acceptOffer(\''+m.id+'\')">Продать за '+m.price+' ⭐</button>'+
+  btns='<div class="gc-btns"><button onclick="acceptOffer(\''+m.id+'\')">Продать за '+m.price+' <i class="sti"></i></button>'+
        '<button onclick="rejectOffer(\''+m.id+'\')">Отклонить</button></div>';
  }else if(own&&m.status==='wait'){
   btns='<div class="ostat">⏳ Ожидает ответа…</div><div class="gc-btns"><button onclick="rejectOffer(\''+m.id+'\')">✕ Отменить</button></div>';
@@ -848,7 +884,7 @@ function offerMsgEl(m){
   '<div class="ocap">'+(own?'Ваше предложение':'Предложение сделки')+'</div>'+
   '<div style="margin:6px 0">'+animGift(m.gift,92,m)+'</div>'+
   '<div class="gc-name">'+g.name+' '+giftBadges(m)+'</div>'+
-  '<div class="gc-price">Куплю за '+m.price+' ⭐</div>'+note+btns+'</div></div>';
+  '<div class="gc-price">Куплю за '+m.price+' <i class="sti"></i></div>'+note+btns+'</div></div>';
 }
 let offerSel=null;
 function openOffer(){
@@ -862,7 +898,7 @@ function openOffer(){
   return '<div class="ctile" onclick="selOfferGift(\''+r.gift+'\')">'+animGift(r.gift,52,r)+
    '<div class="ctn">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+(g.limited?' <span class="ctnlim">★</span>':'')+
    (r.lnum?' <span class="gc-num">'+esc(r.lnum)+'</span>':(r.num?' <span class="gc-num">'+esc(r.num)+'</span>':''))+'</div>'+
-   '<div class="ctp">'+g.price+' ⭐</div></div>';
+   '<div class="ctp">'+g.price+' <i class="sti"></i></div></div>';
  }).join('');
  openModal('<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="mtitle">🤝 Предложение сделки</div>'+
@@ -875,7 +911,7 @@ function selOfferGift(gid){
  openModal('<button class="mclose" onclick="closeModal()">✕</button>'+
   '<div class="gprev" style="--c1:'+g.grad[0]+';--c2:'+g.grad[1]+'">'+animGift(gid,96)+'</div>'+
   '<div class="mtitle">Куплю '+g.name+(g.nft?' <span class="gc-nft">NFT</span>':'')+(g.limited?' <span class="gc-lim">★ лимит</span>':'')+'</div>'+
-  '<label>Цена покупки (⭐)</label><input id="offPrice" type="number" min="1" value="'+Math.max(1,g.price)+'">'+
+  '<label>Цена покупки (<i class="sti"></i>)</label><input id="offPrice" type="number" min="1" value="'+Math.max(1,g.price)+'">'+
   '<label>Комментарий (необязательно)</label><input id="offNote" maxlength="80" placeholder="Например: заберу прямо сейчас!">'+
   '<div class="mbtns"><button class="mb1" onclick="sendOffer()">Отправить 🤝</button><button class="mb3" onclick="closeModal()">Отмена</button></div>');
 }
@@ -939,11 +975,11 @@ function renderProfile(){
  info+='<div class="pil">username <span class="piu" '+(self?'onclick="openEditProfile()" style="cursor:pointer"':'')+'>@'+esc(u.nick)+'</span></div>';
  if(u.city)info+='<div class="pil">🏙 Город <span>'+esc(u.city)+'</span></div>';
  if(u.bday)info+='<div class="pil">🎂 День рождения <span>'+esc(u.bday)+'</span></div>';
- if(self)info+='<div class="pil">⭐ Баланс <span class="pgold">'+u.stars+' звёзд</span></div>';
+ if(self)info+='<div class="pil"><i class="sti"></i> Баланс <span class="pgold">'+u.stars+' звёзд</span></div>';
  if(u.about)info+='<div class="pil" style="display:block">О себе <span>'+esc(u.about)+'</span></div>';
  let btnsRow;
- if(self)btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="openEditProfile()">✏️ Редактировать</button>'+(me.nick===CREATOR_NICK?'<button class="p1" onclick="creatorBonus()">🌟 +1000 ⭐</button>':'')+'</div>';
- else if(canWrite(me.nick,nick))btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p1" onclick="openChat(\''+chatKey(me.nick,nick)+'\')">💌 Написать</button><button class="p2" onclick="openGiftSend(null,\''+nick+'\')">🎁 Подарить</button></div>';
+ if(self)btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="openEditProfile()">✏️ Редактировать</button>'+(me.nick===CREATOR_NICK?'<button class="p1" onclick="creatorBonus()"><i class="sti"></i> +1000</button>':'')+'</div>';
+ else if(canWrite(me.nick,nick))btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p1" onclick="openChat(\''+chatKey(me.nick,nick)+'\')">💌 Написать</button><button class="p2" onclick="openGiftSend(null,\''+nick+'\')"><i class="gii"></i> Подарить</button></div>';
  else btnsRow='<div class="pbtns" style="justify-content:flex-start;padding:12px 14px 4px;margin-top:0"><button class="p2" onclick="toggleBlock(\''+nick+'\')">✅ Разблокировать</button></div>';
  let body='';
  if(pstate.tab==='posts')body='<div class="ptbody"><div class="pnote">Функция постов скоро появится ✍️</div></div>';
@@ -951,7 +987,7 @@ function renderProfile(){
   const ex=gifts.filter(r=>r.exch);
   body='<div class="ptbody">'+(ex.length?'<div class="ggrid">'+ex.map(r=>{
     const g=GIFTS[r.gift];
-    return '<div class="gtile dim" '+gstyle(r,r.gift)+'><div class="gcell">'+animGift(r.gift,52,r)+'</div><div class="gtname">'+g.name+'</div><div class="gtprice">'+g.price+' ⭐</div><div class="gttag">обменян</div></div>';
+    return '<div class="gtile dim" '+gstyle(r,r.gift)+'><div class="gcell">'+animGift(r.gift,52,r)+'</div><div class="gtname">'+g.name+'</div><div class="gtprice">'+g.price+' <i class="sti"></i></div><div class="gttag">обменян</div></div>';
    }).join('')+'</div>':'<div class="pnote">Архив пуст — обменянных подарков нет 📦</div>')+'</div>';
  }else{
   const csel=pstate.col?cols.find(c=>c.id===pstate.col):null;
@@ -961,16 +997,16 @@ function renderProfile(){
    cols.map(c=>'<div class="chip'+(pstate.col===c.id?' on':'')+'" onclick="pstate.col=\''+c.id+'\';renderProfile()">📁 '+esc(c.name)+' <span class="ccnt">'+c.gifts.length+'</span></div>').join('')+
    (self?'<div class="chip add" onclick="openNewCollection()">＋ Новая</div>':'')+
   '</div>';
-  if(self&&csel)chips+='<div class="colops"><button class="mb3" onclick="openEditCollection(\''+csel.id+'\')">✏️ Изменить</button><button class="mb3" onclick="delCollection(\''+csel.id+'\')">🗑 Удалить</button></div>';
+  if(self&&csel)chips+='<div class="colops"><button class="mb3" onclick="openEditCollection(\''+csel.id+'\')">✏️ Изменить</button><button class="mb3" onclick="delCollection(\''+csel.id+'\')"><i class="tri"></i> Удалить</button></div>';
   const grid=(list.length?'<div class="ggrid">'+list.map(r=>{
     const g=GIFTS[r.gift];
     const ribbon=(r.lim&&r.lnum)?'<span class="ribbon">'+esc(r.lnum)+'</span>':(g.limited?'<span class="ribbon">★</span>':(g.nft&&r.num?'<span class="ribbon blue">NFT</span>':''));
     return '<div class="gtile'+(r.exch?' dim':'')+'" '+(self&&!r.exch?'onclick="openGiftMenu(\''+r.id+'\')"':'')+' '+gstyle(r,r.gift)+'>'+
      '<div class="gcell">'+animGift(r.gift,56,r)+'</div>'+ribbon+(r.pin?'<span class="pinbadge">📌</span>':'')+
-     '<div class="gtname">'+g.name+'</div><div class="gtprice">'+(r.listed?('🛒 '+r.listed+' ⭐'):g.price+' ⭐')+'</div>'+
+     '<div class="gtname">'+g.name+'</div><div class="gtprice">'+(r.listed?('🛒 '+r.listed+' <i class="sti"></i>'):g.price+' <i class="sti"></i>')+'</div>'+
      (r.exch?'<div class="gttag">обменян</div>':(r.listed?'<div class="gttag sale">в продаже</div>':''))+
     '</div>';
-   }).join('')+'</div>':'<div class="pnote">'+(csel?'В коллекции пока пусто':'Подарков пока нет'+(self?'. Загляни к боту «Подарки» 🎁':''))+'</div>');
+   }).join('')+'</div>':'<div class="pnote">'+(csel?'В коллекции пока пусто':'Подарков пока нет'+(self?'. Загляни к боту «Подарки» <i class="gii"></i>':''))+'</div>');
   body='<div class="ptbody">'+chips+grid+'</div>';
  }
  const html='<div id="profileWrap"><div class="phead"><button class="icbtn backfl" onclick="closeChatMob()">←</button>'+
@@ -984,7 +1020,7 @@ function renderProfile(){
  '<div class="ptabs">'+
   '<div class="ptab'+(pstate.tab==='posts'?' on':'')+'" onclick="pstate.tab=\'posts\';renderProfile()">Посты</div>'+
   '<div class="ptab'+(pstate.tab==='arch'?' on':'')+'" onclick="pstate.tab=\'arch\';renderProfile()">Архив</div>'+
-  '<div class="ptab'+(pstate.tab==='gifts'?' on':'')+'" onclick="pstate.tab=\'gifts\';renderProfile()">Подарки 🎁</div>'+
+  '<div class="ptab'+(pstate.tab==='gifts'?' on':'')+'" onclick="pstate.tab=\'gifts\';renderProfile()">Подарки <i class="gii"></i></div>'+
  '</div>'+body+'</div>';
  main.innerHTML=html;
 }
@@ -1075,12 +1111,12 @@ function openGiftSend(gid,toNick){
   '<label>Кому отправить</label><select id="mgTo"><option value="__me__">Себе 🙋</option>'+opts+'</select>'+
   '<label>Подпись к подарку (необязательно)</label><input id="mgCap" maxlength="80" placeholder="Например: С днём рождения!">'+
   '<div class="costbox">'+
-   '<div class="costrow"><span>Стоимость подарка</span><b>'+g.price+' ⭐</b></div>'+
-   '<div class="costrow"><span>Ваш баланс</span><b>'+me.stars+' ⭐</b></div>'+
-   (rest>=0?'<div class="costrow gold"><span>Останется после покупки</span><b>'+rest+' ⭐</b></div>'
-           :'<div class="costrow warn"><span>Не хватает</span><b>'+(-rest)+' ⭐</b></div>')+
+   '<div class="costrow"><span>Стоимость подарка</span><b>'+g.price+' <i class="sti"></i></b></div>'+
+   '<div class="costrow"><span>Ваш баланс</span><b>'+me.stars+' <i class="sti"></i></b></div>'+
+   (rest>=0?'<div class="costrow gold"><span>Останется после покупки</span><b>'+rest+' <i class="sti"></i></b></div>'
+           :'<div class="costrow warn"><span>Не хватает</span><b>'+(-rest)+' <i class="sti"></i></b></div>')+
   '</div>'+
-  '<div class="mbtns"><button class="mb1" '+(rest<0?'disabled':'')+' onclick="doSendGift(\''+gid+'\')">'+(rest<0?'Не хватает '+(-rest)+' ⭐':'Отправить 🎁')+'</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'
+  '<div class="mbtns"><button class="mb1" '+(rest<0?'disabled':'')+' onclick="doSendGift(\''+gid+'\')">'+(rest<0?'Не хватает '+(-rest)+' <i class="sti"></i>':'Отправить <i class="gii"></i>')+'</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'
  );
 }
 function doSendGift(gid){
@@ -1121,9 +1157,9 @@ function openExchange(id){
   '<div class="mtitle">💫 Обмен подарка на звёзды</div>'+
   '<div style="text-align:center;font-size:14px;margin-bottom:10px">'+g.name+(g.nft?' <span class="gc-nft">NFT</span>':'')+(g.limited?' <span class="gc-lim">★ лимит</span>':'')+(rec.num?' <span class="gc-num">'+rec.num+'</span>':'')+(rec.lim&&rec.lnum?' <span class="gc-num">'+rec.lnum+'</span>':'')+'</div>'+
   '<div class="costbox">'+
-   '<div class="costrow gold"><span>Получите на баланс</span><b>+'+back+' ⭐</b></div>'+
-   '<div class="costrow"><span>Комиссия обмена ('+Math.round(COMMISSION*100)+'%)</span><b>−'+comm+' ⭐</b></div>'+
-   '<div class="costrow"><span>Цена подарка</span><b>'+g.price+' ⭐</b></div>'+
+   '<div class="costrow gold"><span>Получите на баланс</span><b>+'+back+' <i class="sti"></i></b></div>'+
+   '<div class="costrow"><span>Комиссия обмена ('+Math.round(COMMISSION*100)+'%)</span><b>−'+comm+' <i class="sti"></i></b></div>'+
+   '<div class="costrow"><span>Цена подарка</span><b>'+g.price+' <i class="sti"></i></b></div>'+
   '</div>'+
   '<div class="mbtns"><button class="mb1" onclick="doExchange(\''+id+'\')">Обменять</button><button class="mb3" onclick="closeModal()">Оставить подарок</button></div>'
  );
@@ -1142,7 +1178,7 @@ function doExchange(id){
  syncGiftMsg(id,{listed:false});
  for(const k in state.chats){(state.chats[k]||[]).forEach(m=>{if(m.type==='gift'&&m.id===id){m.exch=true;m.exNote=back;}});}
  save();closeModal();refreshAll();
- toast('Обменяно: +'+back+' ⭐');
+ toast('Обменяно: +'+back+' <i class="sti"></i>');
 }
 function openEditCaption(id){
  const rec=findGiftRec(id);
@@ -1187,7 +1223,7 @@ function marketListItems(){
   if(f.bg&&rec.bg!==f.bg)return false;
   if(f.min!==null&&l.price<f.min)return false;
   if(f.max!==null&&l.price>f.max)return false;
-  if(f.q){const g=GIFTS[rec.gift];const hay=(g.name+' '+(modelMap(rec.gift)[rec.model]||{name:''}).name+' '+(LIM_BGS[rec.bg]||{name:''}).name+' '+l.seller).toLowerCase();if(hay.indexOf(f.q)<0)return false}
+  if(f.q){const g=GIFTS[rec.gift];const hay=(g.name+' '+(modelsFor(rec.gift)[rec.model]||{name:''}).name+' '+(LIM_BGS[rec.bg]||{name:''}).name+' '+l.seller).toLowerCase();if(hay.indexOf(f.q)<0)return false}
   return true;
  });
  if(f.sort==='cheap')arr.sort((a,b)=>a.price-b.price);
@@ -1201,20 +1237,20 @@ function renderMarket(){
  const grid=arr.length?
   '<div class="mkgrid">'+arr.map(l=>{
    const rec=findGiftRec(l.id),g=GIFTS[rec.gift],own=l.seller===me.nick,sel=state.users[l.seller];
-   const mn=modelName(rec.gift,rec.model),bn=LIM_BGS[rec.bg]?LIM_BGS[rec.bg].name:'базовый';
+   const mn=modelsFor(rec.gift)[rec.model]?modelsFor(rec.gift)[rec.model].name:'базовая',bn=LIM_BGS[rec.bg]?LIM_BGS[rec.bg].name:'базовый';
    return '<div class="mkcard'+(rec.lim?' lim':'')+'">'+
     '<div class="mkprev" '+gstyle(rec,rec.gift)+'>'+animGift(rec.gift,86,rec)+'</div>'+
     '<div class="mkname">'+g.name+(g.nft?' <span class="ctnft">NFT</span>':'')+'</div>'+
     '<div class="mktags">Модель: <b>'+mn+'</b> · Фон: <b>'+bn+'</b></div>'+
     '<div class="mktags">№ '+(rec.lnum||'—')+(rec.num?' · '+rec.num:'')+'</div>'+
-    '<div class="mkprice">'+l.price+' ⭐</div>'+
+    '<div class="mkprice">'+l.price+' <i class="sti"></i></div>'+
     (own?'<div class="mkown">Ваш лот</div><button class="mb3" onclick="doUnlist(\''+l.id+'\')">Снять с продажи</button>'
         :'<div class="mkseller" onclick="openProfile(\''+l.seller+'\')">'+avatarEl(sel,'sml')+'@'+esc(l.seller)+'</div><button class="mb1" onclick="openBuyListing(\''+l.id+'\')">'+(me.stars<l.price?'Мало звёзд':'Купить')+'</button>')+
    '</div>';
   }).join('')+'</div>'
- :'<div class="mkempty">Пока никто не выставил лимитки 🛒<br><br>Сделай свою: открой подарок в профиле → настройки → «Крафт за '+CRAFT_COST+' ⭐», потом выстави на продажу.</div>';
+ :'<div class="mkempty">Пока никто не выставил лимитки 🛒<br><br>Сделай свою: открой подарок в профиле → настройки → «Крафт за '+CRAFT_COST+' <i class="sti"></i>», потом выстави на продажу.</div>';
  main.innerHTML='<div id="marketWrap">'+
-  '<div class="mktHead"><button class="icbtn" id="backBtn" onclick="closeChatMob()">←</button><div class="mktAvatar">🛒</div><div><div class="hnick">Маркет</div><div class="hsub">лимитированные подарки от игроков</div></div><div class="mktStars">⭐ '+me.stars+'</div></div>'+
+  '<div class="mktHead"><button class="icbtn" id="backBtn" onclick="closeChatMob()">←</button><div class="mktAvatar">🛒</div><div><div class="hnick">Маркет</div><div class="hsub">лимитированные подарки от игроков</div></div><div class="mktStars"><i class="sti"></i> '+me.stars+' <button class="buyst" title="Купить звёзды" onclick="openBuyStars()"><i class="spi"></i></button></div></div>'+
   '<div class="mkFilters">'+
    '<div><label>Поиск</label><input id="mkQ" value="'+esc(f.q)+'" placeholder="название/ник" onkeydown="if(event.key===\'Enter\')applyMktFilter()"></div>'+
    '<div><label>Модель</label><select id="mkModel" onchange="applyMktFilter()">'+selOpts(LIM_MODELS,f.model)+'</select></div>'+
@@ -1242,12 +1278,12 @@ function openBuyListing(id){
   '<div style="text-align:center;font-size:14px;margin-bottom:8px">'+g.name+' '+giftBadges(rec)+'</div>'+
   '<div class="costbox">'+
    '<div class="costrow"><span>Продавец</span><b>@'+esc(l.seller)+'</b></div>'+
-   '<div class="costrow"><span>Цена лота</span><b>'+l.price+' ⭐</b></div>'+
-   '<div class="costrow"><span>Комиссия маркета ('+Math.round(COMMISSION*100)+'%)</span><b>−'+comm+' ⭐</b></div>'+
-   '<div class="costrow gold"><span>Продавец получит</span><b>+'+gain+' ⭐</b></div>'+
-   '<div class="costrow"><span>Ваш баланс</span><b>'+me.stars+' ⭐</b></div>'+
-   (rest>=0?'<div class="costrow gold"><span>Останется после покупки</span><b>'+rest+' ⭐</b></div>'
-           :'<div class="costrow warn"><span>Не хватает</span><b>'+(-rest)+' ⭐</b></div>')+
+   '<div class="costrow"><span>Цена лота</span><b>'+l.price+' <i class="sti"></i></b></div>'+
+   '<div class="costrow"><span>Комиссия маркета ('+Math.round(COMMISSION*100)+'%)</span><b>−'+comm+' <i class="sti"></i></b></div>'+
+   '<div class="costrow gold"><span>Продавец получит</span><b>+'+gain+' <i class="sti"></i></b></div>'+
+   '<div class="costrow"><span>Ваш баланс</span><b>'+me.stars+' <i class="sti"></i></b></div>'+
+   (rest>=0?'<div class="costrow gold"><span>Останется после покупки</span><b>'+rest+' <i class="sti"></i></b></div>'
+           :'<div class="costrow warn"><span>Не хватает</span><b>'+(-rest)+' <i class="sti"></i></b></div>')+
   '</div>'+
   '<div class="mbtns"><button class="mb1" '+(rest<0?'disabled':'')+' onclick="doBuyListing(\''+id+'\')">'+(rest<0?'Мало звёзд':'Купить 🛒')+'</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'
  );
@@ -1299,7 +1335,7 @@ function doUnlist(id){
 function openGiftMenu(id){
  const rec=findGiftRec(id);if(!rec)return;
  const g=GIFTS[rec.gift],mine=rec.to===me.nick&&!rec.exch;
- const mn=modelName(rec.gift,rec.model),bn=LIM_BGS[rec.bg]?LIM_BGS[rec.bg].name:'базовый';
+ const mn=modelsFor(rec.gift)[rec.model]?modelsFor(rec.gift)[rec.model].name:'базовая',bn=LIM_BGS[rec.bg]?LIM_BGS[rec.bg].name:'базовый';
  let btns='';
  if(mine&&!rec.listed)btns+='<div class="mbtns"><button class="mb2" onclick="openExchange(\''+id+'\')">💫 Обменять на звёзды</button></div>';
  if(mine)btns+=rec.listed?'<div class="mbtns"><button class="mb3" onclick="doUnlist(\''+id+'\')">❌ Снять с продажи</button></div>'
@@ -1312,7 +1348,7 @@ function openGiftMenu(id){
  }
  btns+='<div class="mbtns"><button class="mb3" onclick="openEditCaption(\''+id+'\')">✏️ Подпись</button></div>';
  if(!rec.lim){const left=limSupply(rec.gift)-limUsedCount(rec.gift);
-  btns+='<div class="mbtns"><button class="mb1" '+(me.stars<CRAFT_COST||!mine||left<=0?'disabled':'')+' onclick="doCraft(\''+id+'\')">✨ Крафт за '+CRAFT_COST+' ⭐</button></div>'+
+  btns+='<div class="mbtns"><button class="mb1" '+(me.stars<CRAFT_COST||!mine||left<=0?'disabled':'')+' onclick="doCraft(\''+id+'\')">✨ Крафт за '+CRAFT_COST+' <i class="sti"></i></button></div>'+
   '<div style="text-align:center;font-size:12px;color:var(--mut);margin-top:6px">'+(left<=0?'Выпуск лимиток завершён':'Осталось '+left+' из '+limSupply(rec.gift)+' лимиток · Шанс 50%: вид не изменится (только номер), иначе выпадает модель и фон')+'</div>';}
  openModal(
   '<button class="mclose" onclick="closeModal()">✕</button>'+
@@ -1323,7 +1359,7 @@ function openGiftMenu(id){
    '<div class="costrow"><span>Модель</span><b>'+mn+'</b></div>'+
    '<div class="costrow"><span>Фон</span><b>'+bn+'</b></div>'+
    (rec.lim?'<div class="costrow gold"><span>Лимитированный · номер '+rec.lnum+'</span><b></b></div>':'')+
-   (rec.listed?'<div class="costrow"><span>В продаже на маркете за</span><b>'+rec.listed+' ⭐</b></div>':'')+
+   (rec.listed?'<div class="costrow"><span>В продаже на маркете за</span><b>'+rec.listed+' <i class="sti"></i></b></div>':'')+
    (!mine?'<div class="costrow warn"><span>Этот подарок уже у @'+esc(rec.to)+'</span><b></b></div>':'')+
   '</div>'+btns
  );
@@ -1340,7 +1376,7 @@ function doCraft(id){
  me.stars-=CRAFT_COST;
  const changed=Math.random()<0.5;
  const patch={lim:true,lnum:'#'+num};
- if(changed){patch.model=weightedPick(modelMap(rec.gift));patch.bg=weightedPick(LIM_BGS);}
+ if(changed){patch.model=weightedPick(modelsFor(rec.gift));patch.bg=weightedPick(LIM_BGS);}
  Object.assign(rec,patch);syncGiftMsg(id,patch);save();closeModal();
  const g=GIFTS[rec.gift];
  openModal(
@@ -1349,7 +1385,7 @@ function doCraft(id){
   '<div class="mtitle">✨ Крафт завершён!</div>'+
   '<div style="text-align:center;font-size:14px;margin-bottom:8px">'+g.name+' '+giftBadges(rec)+'</div>'+
   '<div style="text-align:center;line-height:1.6;font-size:13px;color:var(--mut)">'+
-   (changed?'Выпало:<br>Модель: <b style="color:var(--acc)">'+modelMap(rec.gift)[rec.model].name+'</b> · Фон: <b style="color:var(--acc)">'+LIM_BGS[rec.bg].name+'</b>'
+   (changed?'Выпало:<br>Модель: <b style="color:var(--acc)">'+modelsFor(rec.gift)[rec.model].name+'</b> · Фон: <b style="color:var(--acc)">'+LIM_BGS[rec.bg].name+'</b>'
            :'Модель и фон не изменились (шанс 50%).<br>Но подарок получил номер и стал лимитированным ★')+
   '</div>'+
   '<div class="mbtns"><button class="mb1" onclick="closeModal()">Отлично!</button></div>'
@@ -1408,7 +1444,7 @@ function doEditCollection(cid){
 function delCollection(cid){
  openModal(
   '<button class="mclose" onclick="closeModal()">✕</button>'+
-  '<div class="mtitle">🗑 Удалить коллекцию?</div>'+
+  '<div class="mtitle"><i class="tri"></i> Удалить коллекцию?</div>'+
   '<div style="text-align:center;font-size:13.5px;color:var(--mut);margin:8px 0 4px">Подарки останутся у вас — удалится только подборка</div>'+
   '<div class="mbtns"><button class="mb1" onclick="doDelCollection(\''+cid+'\')">Удалить</button><button class="mb3" onclick="closeModal()">Отмена</button></div>'
  );
