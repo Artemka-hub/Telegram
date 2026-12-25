@@ -615,7 +615,10 @@ function applyReset150(){
 }
 function save(){
  state.mtime=Date.now();
- if(me&&state.users[me.nick])state.users[me.nick]._m=Date.now();
+ if(me&&state.users[me.nick]){
+  if(me!==state.users[me.nick])me=state.users[me.nick];
+  me._m=Date.now();
+ }
  localStorage.setItem('stargift_state',JSON.stringify(state));
  fbPush();
 }
@@ -1120,6 +1123,7 @@ function openGiftSend(gid,toNick){
  );
 }
 function doSendGift(gid){
+ me=state.users[me.nick]||me;
  const g=GIFTS[gid];
  if(me.stars<g.price){toast('Не хватает звёзд');return}
  const toNick=document.getElementById('mgTo').value;
@@ -1137,9 +1141,9 @@ function doSendGift(gid){
  pushMsg(botKey(me.nick),msg);
  if(rec.to!==me.nick){
   pushMsg(botKey(rec.to),msg);
-  state.users[rec.to].gifts.push(rec);
+  (state.users[rec.to].gifts=state.users[rec.to].gifts||[]).push(rec);
  }
- me.gifts.push(rec);
+ (state.users[me.nick].gifts=state.users[me.nick].gifts||[]).push(rec);
  save();closeModal();
  if(!view||view.type!=='chat'||view.k!==botKey(me.nick)) view={type:'chat',k:botKey(me.nick)};
  refreshAll();
@@ -1289,6 +1293,7 @@ function openBuyListing(id){
  );
 }
 function doBuyListing(id){
+ me=state.users[me.nick]||me;
  const l=state.market[id];if(!l)return;
  if(l.seller===me.nick){toast('Это ваш лот');return}
  const rec=findGiftRec(id);
@@ -1544,7 +1549,7 @@ function mergeGifts(a,b){
 function mergeUser(l,r,nick){
  if(!l||!Object.keys(l).length)return r;
  if(!r||!Object.keys(r).length)return l;
- const newer=(r._m||0)>=(l._m||0)?r:l;
+ const newer=(r._m||0)>(l._m||0)?r:l;
  const m=Object.assign({},newer);
  if(me&&me.nick===nick&&l.pass)m.pass=l.pass;
  m.gifts=mergeGifts(l.gifts,r.gifts);
