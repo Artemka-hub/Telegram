@@ -561,9 +561,14 @@ function payCreator(){
  if(c){c.stars=(c.stars||0)+1000;state.creatorPaid=true;save();}
 
 }
+function syncMe(){if(me&&state.users[me.nick]&&me!==state.users[me.nick])me=state.users[me.nick];}
 function creatorBonus(){
  if(!me||me.nick!==CREATOR_NICK)return;
- me.stars+=1000;save();refreshAll();toast('+1000 звёзд 🌟');
+ syncMe();
+ const u=state.users[me.nick]||me;
+ u.stars=(u.stars||0)+1000;
+ me=u;
+ save();refreshAll();toast('+1000 звёзд 🌟');
 }
 const BUY_MAIL='Artemkaartemev2013@mail.ru';
 function openBuyStars(){
@@ -615,10 +620,8 @@ function applyReset150(){
 }
 function save(){
  state.mtime=Date.now();
- if(me&&state.users[me.nick]){
-  if(me!==state.users[me.nick])me=state.users[me.nick];
-  me._m=Date.now();
- }
+ if(me&&state.users[me.nick])me=state.users[me.nick];
+ if(me)me._m=Date.now();
  localStorage.setItem('stargift_state',JSON.stringify(state));
  fbPush();
 }
@@ -1123,7 +1126,7 @@ function openGiftSend(gid,toNick){
  );
 }
 function doSendGift(gid){
- me=state.users[me.nick]||me;
+ syncMe();
  const g=GIFTS[gid];
  if(me.stars<g.price){toast('Не хватает звёзд');return}
  const toNick=document.getElementById('mgTo').value;
@@ -1143,7 +1146,7 @@ function doSendGift(gid){
   pushMsg(botKey(rec.to),msg);
   (state.users[rec.to].gifts=state.users[rec.to].gifts||[]).push(rec);
  }
- (state.users[me.nick].gifts=state.users[me.nick].gifts||[]).push(rec);
+ me.gifts.push(rec);
  save();closeModal();
  if(!view||view.type!=='chat'||view.k!==botKey(me.nick)) view={type:'chat',k:botKey(me.nick)};
  refreshAll();
@@ -1169,6 +1172,7 @@ function openExchange(id){
  );
 }
 function doExchange(id){
+ syncMe();
  const rec=findGiftRec(id);
  if(!rec||rec.exch)return;
  if(rec.to!==me.nick){toast('Это не ваш подарок');return}
@@ -1293,7 +1297,7 @@ function openBuyListing(id){
  );
 }
 function doBuyListing(id){
- me=state.users[me.nick]||me;
+ syncMe();
  const l=state.market[id];if(!l)return;
  if(l.seller===me.nick){toast('Это ваш лот');return}
  const rec=findGiftRec(id);
@@ -1370,6 +1374,7 @@ function openGiftMenu(id){
  );
 }
 function doCraft(id){
+ syncMe();
  const rec=findGiftRec(id);
  if(!rec||rec.lim)return;
  if(rec.to!==me.nick){toast('Это не ваш подарок');return}
